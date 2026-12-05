@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183e35">
+  <title>{% block title %}Тайный Санта{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'exchange/mark.png' %}">
+  <link rel="stylesheet" href="{% static 'exchange/site.css' %}">
+</head>
+<body>
+  <header class="mast"><nav aria-label="Основная навигация">
+    <a class="brand" href="{% url 'home' %}"><span aria-hidden="true">✳</span> Тайный Санта</a>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button">Выйти</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Войти</a>
+    {% endif %}
+  </nav></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

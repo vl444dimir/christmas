@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!requirements.txt
+!manage.py
+!config
+!config/**
+!exchange
+!exchange/**
+**/__pycache__

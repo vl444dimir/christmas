@@ -1,0 +1,24 @@
+{% extends "exchange/base.html" %}
+{% block content %}
+{% if user.is_authenticated %}
+  <div class="section-head">
+    <div><p class="profile">{{ user.get_avatar_display }} · {{ user.first_name }}</p><h1>Мои группы</h1></div>
+    <a class="button" href="{% url 'group-new' %}">Создать группу</a>
+  </div>
+  {% for group in groups %}
+    <article class="group"><h2>{{ group.name }}</h2>
+      <dl><div><dt>Бюджет</dt><dd>{{ group.budget|floatformat:"-2" }} ₸</dd></div>
+        <div><dt>Жеребьёвка</dt><dd>{{ group.draw_date|date:"j E Y" }}</dd></div>
+        <div><dt>Вручение</dt><dd>{{ group.gift_date|date:"j E Y" }}</dd></div></dl>
+    </article>
+  {% empty %}<p class="empty">Здесь появится ваша первая группа для обмена подарками.</p>{% endfor %}
+{% else %}
+  <section class="hero">
+    <div class="hero-copy"><h1>Тайный<br><i>Санта</i></h1>
+      <p>Соберите друзей для обмена подарками. У каждой группы свои даты и бюджет.</p>
+      <a class="button" href="{% url 'signup' %}">Создать аккаунт</a>
+    </div>
+    <div class="art" aria-hidden="true"><div class="parcel"><b></b><span>✳</span></div></div>
+  </section>
+{% endif %}
+{% endblock %}

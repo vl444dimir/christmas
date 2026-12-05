@@ -1,0 +1,8 @@
+.venv/
+.env
+.env.*
+!.env.example
+.local/
+staticfiles/
+__pycache__/
+*.py[cod]
