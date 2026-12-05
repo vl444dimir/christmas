@@ -3,7 +3,7 @@
 {% block title %}{{ group.name }} · Тайный Санта{% endblock %}
 {% block content %}
 <div class="exchange-board">
-  <a class="back" href="{% url 'home' %}">← К моим группам</a>
+  <a class="back" href="{% url 'home' %}">К моим группам</a>
   <header class="exchange-head">
     <h1>{{ group.name }}</h1>
     <dl class="facts">
@@ -33,13 +33,13 @@
     {% elif invite %}
     <section class="board-section">
       <h2>Пригласить участников</h2>
-      <p>Отправьте ссылку или назовите код группы.</p>
+      <p>Код приглашения</p>
       <div class="invite-code"><strong>{{ invite.code }}</strong></div>
       <div class="field"><label for="invite-link">Ссылка-приглашение</label><input id="invite-link" readonly value="{{ invite_url }}"></div>
       <button class="button copy-invite" type="button" hidden>Скопировать ссылку</button><span class="copy-status" role="status"></span>
     </section>
     {% else %}
-    <section class="board-section"><h2>Вы в группе</h2><p>Добавьте пожелания. После жеребьёвки здесь появится имя вашего получателя.</p></section>
+    <section class="board-section"><h2>Вы в группе</h2><p>После жеребьёвки вы узнаете, кому дарите подарок.</p></section>
     {% endif %}
     <section class="board-section">
       <h2>Мои пожелания</h2>

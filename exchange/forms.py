@@ -10,6 +10,10 @@ class SignupForm(UserCreationForm):
         fields = ("first_name", "email", "avatar")
         widgets = {"email": forms.EmailInput(attrs={"autocomplete": "email"})}
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["password2"].help_text = ""
+
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
         if Member.objects.filter(email=email).exists():

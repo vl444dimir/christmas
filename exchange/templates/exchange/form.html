@@ -3,8 +3,8 @@
 {% block content %}
 <div class="form-layout">
   <section class="sheet sheet--{{ request.resolver_match.url_name }}">
-    {% if group %}<a class="back" href="{% url 'group' group.pk %}">← К группе</a>
-    {% else %}<a class="back" href="{% url 'home' %}"><span aria-hidden="true">←</span> {% if user.is_authenticated %}К моим группам{% else %}На главную{% endif %}</a>{% endif %}
+    {% if group %}<a class="back" href="{% url 'group' group.pk %}">К группе</a>
+    {% else %}<a class="back" href="{% url 'home' %}">{% if user.is_authenticated %}К моим группам{% else %}На главную{% endif %}</a>{% endif %}
     <h1 id="form-heading">{{ title }}</h1>
     <form method="post">
       {% csrf_token %}
@@ -24,7 +24,7 @@
       </div>
       <button class="button">{{ action }}</button>
     </form>
-    {% if request.resolver_match.url_name == "login" %}<p class="switch">Впервые здесь? <a href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Создать аккаунт</a></p>{% endif %}
+    {% if request.resolver_match.url_name == "login" %}<a class="switch" href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Создать аккаунт</a>{% endif %}
   </section>
   <div class="form-illustration" aria-hidden="true"></div>
 </div>

@@ -15,7 +15,7 @@
         <div><dt>Жеребьёвка</dt><dd>{{ group.draw_date|date:"j E Y" }}</dd></div>
         <div><dt>Вручение</dt><dd>{{ group.gift_date|date:"j E Y" }}</dd></div></dl>
     </article>
-  {% empty %}<div class="empty"><h2>Пока нет групп</h2><p>Создайте первую группу, задайте бюджет и выберите дату вручения.</p></div>{% endfor %}
+  {% empty %}<h2 class="empty">Пока нет групп</h2>{% endfor %}
   </div>
 {% else %}
   <section class="postcard" aria-labelledby="exchange-title">
