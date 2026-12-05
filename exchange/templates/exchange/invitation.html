@@ -1,0 +1,13 @@
+{% extends "exchange/base.html" %}
+{% block title %}Приглашение · Тайный Санта{% endblock %}
+{% block content %}
+<section class="sheet">
+  <a class="back" href="{% url 'home' %}">← К моим группам</a>
+  <h1>{{ group.name }}</h1>
+  {% if group.drawn_at %}<p>Жеребьёвка уже прошла. Набор в этот обмен закрыт.</p>
+  {% else %}
+    <p>Вас приглашают в обмен подарками. Бюджет — {{ group.budget|floatformat:"-2" }} ₸, вручение — {{ group.gift_date|date:"j E Y" }}.</p>
+    <form method="post">{% csrf_token %}<button class="button">Вступить в группу</button></form>
+  {% endif %}
+</section>
+{% endblock %}

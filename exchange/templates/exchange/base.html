@@ -17,7 +17,7 @@
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button">Выйти</button></form>
       </div>
     {% else %}
-      <a href="{% url 'login' %}">Войти</a>
+      <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Войти</a>
     {% endif %}
   </nav></header>
   <main class="{% block main_class %}page{% endblock %}">{% block content %}{% endblock %}</main>

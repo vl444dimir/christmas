@@ -1,0 +1,79 @@
+{% extends "exchange/base.html" %}
+{% load static %}
+{% block title %}{{ group.name }} · Тайный Санта{% endblock %}
+{% block content %}
+<div class="exchange-board">
+  <a class="back" href="{% url 'home' %}">← К моим группам</a>
+  <header class="exchange-head">
+    <h1>{{ group.name }}</h1>
+    <dl class="facts">
+      <div><dt>Бюджет</dt><dd>{{ group.budget|floatformat:"-2" }} ₸</dd></div>
+      <div><dt>Жеребьёвка</dt><dd>{{ group.draw_date|date:"j E Y" }}</dd></div>
+      <div><dt>Вручение</dt><dd>{{ group.gift_date|date:"j E Y" }}</dd></div>
+    </dl>
+  </header>
+  {% for message in messages %}<p class="notice" role="alert">{{ message }}</p>{% endfor %}
+  <div class="exchange-columns"><div>
+    {% if giving %}
+    <section class="board-section">
+      <h2>Кому я дарю</h2>
+      <p class="recipient">{{ giving.recipient.first_name }}</p>
+      {% include "exchange/wish_list.html" with wishes=recipient_wishes %}
+      {% if recipient_preference.avoid %}<p><strong>Что не дарить</strong> · {{ recipient_preference.avoid }}</p>{% endif %}
+      <div class="actions"><a href="{% url 'chat' group.pk 'giving' %}">Написать получателю</a>
+        {% if giving.bought %}<strong>Подарок куплен ✓</strong>{% else %}
+          <form method="post" action="{% url 'gift-status' group.pk 'bought' %}">{% csrf_token %}<button class="button">Подарок куплен</button></form>
+        {% endif %}</div>
+    </section>
+    <section class="board-section"><h2>Мой подарок</h2><div class="actions">
+      <a href="{% url 'chat' group.pk 'receiving' %}">Написать моему Санте</a>
+      {% if received %}<strong>Подарок получен ✓</strong>{% else %}
+        <form method="post" action="{% url 'gift-status' group.pk 'received' %}">{% csrf_token %}<button class="button">Подарок получен</button></form>
+      {% endif %}</div></section>
+    {% elif invite %}
+    <section class="board-section">
+      <h2>Пригласить участников</h2>
+      <p>Отправьте ссылку или назовите код группы.</p>
+      <div class="invite-code"><strong>{{ invite.code }}</strong></div>
+      <div class="field"><label for="invite-link">Ссылка-приглашение</label><input id="invite-link" readonly value="{{ invite_url }}"></div>
+      <button class="button copy-invite" type="button" hidden>Скопировать ссылку</button><span class="copy-status" role="status"></span>
+    </section>
+    {% else %}
+    <section class="board-section"><h2>Вы в группе</h2><p>Добавьте пожелания. После жеребьёвки здесь появится имя вашего получателя.</p></section>
+    {% endif %}
+    <section class="board-section">
+      <h2>Мои пожелания</h2>
+      {% include "exchange/wish_list.html" with wishes=my_wishes editable=True %}
+      {% if my_preference.avoid %}<p><strong>Что не дарить</strong> · {{ my_preference.avoid }}</p>{% endif %}
+      <div class="actions"><a href="{% url 'wishes' group.pk %}">Добавить желание</a><a href="{% url 'preferences' group.pk %}">Что не дарить</a></div>
+    </section>
+  </div><div>
+    <section class="board-section"><div class="section-line"><h2>Участники</h2><span>{{ roster|length }}</span></div>
+      <ul class="roster">{% for person in roster %}<li><span aria-hidden="true">{{ person.get_avatar_display|slice:":1" }}</span> {{ person.first_name }}{% if person.pk == group.organizer_id %} <small>Организатор</small>{% endif %}</li>{% endfor %}</ul>
+      <a class="inline-action" href="{% url 'group' group.pk %}">Обновить группу</a>
+    </section>
+    {% if owner and not group.drawn_at %}
+    <section class="board-section">
+      <h2>Жеребьёвка</h2>
+      <p>После запуска вступление закроется. Каждый увидит своего получателя.</p>
+      <details class="rules"><summary>Исключить пары</summary>
+        <p>Эти участники не будут дарить друг другу.</p>
+        <ul class="plain-list">{% for pair in exclusions %}<li>{{ pair.first.first_name }} и {{ pair.second.first_name }}
+          <form method="post" action="{% url 'remove-exclusion' group.pk pair.pk %}">{% csrf_token %}<button class="inline-action">Снять исключение</button></form></li>{% endfor %}</ul>
+        <form class="rule-form" method="post" action="{% url 'exclude' group.pk %}">{% csrf_token %}
+          <div class="field"><label for="first">Первый участник</label><select name="first" id="first" required><option value="">Выберите имя</option>{% for person in roster %}<option value="{{ person.pk }}">{{ person.first_name }}</option>{% endfor %}</select></div>
+          <div class="field"><label for="second">Второй участник</label><select name="second" id="second" required><option value="">Выберите имя</option>{% for person in roster %}<option value="{{ person.pk }}">{{ person.first_name }}</option>{% endfor %}</select></div>
+          <button class="inline-action">Добавить исключение</button>
+        </form>
+      </details>
+      <form method="post" action="{% url 'draw' group.pk %}">{% csrf_token %}<button class="button">Провести жеребьёвку</button></form>
+    </section>
+    {% endif %}
+    {% if progress %}<section class="board-section"><h2>Прогресс группы</h2>
+      <p>Куплено <strong>{{ progress.bought }} из {{ progress.total }}</strong></p>
+      <p>Получено <strong>{{ progress.received }} из {{ progress.total }}</strong></p>
+    </section>{% endif %}
+  </div></div>
+</div>
+{% if invite %}<script defer src="{% static 'exchange/invite.js' %}"></script>{% endif %}
+{% endblock %}

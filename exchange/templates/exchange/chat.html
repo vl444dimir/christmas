@@ -1,0 +1,18 @@
+{% extends "exchange/base.html" %}
+{% load static %}
+{% block title %}{{ title }} · Тайный Санта{% endblock %}
+{% block content %}
+<section class="sheet chat-sheet">
+  <a class="back" href="{% url 'group' group.pk %}">← К группе</a>
+  <h1>{{ title }}</h1>
+  <div id="thread" aria-live="polite">
+    {% for item in thread %}<div class="message{% if item.from_giver == giving %} mine{% endif %}">
+      <small>{% if item.from_giver == giving %}Вы{% elif item.from_giver %}Тайный Санта{% else %}Получатель{% endif %} · {{ item.created_at|date:"d.m H:i" }}</small>
+      <p>{{ item.body }}</p>
+    </div>{% empty %}<p class="quiet">Здесь появится ваша переписка.</p>{% endfor %}
+  </div>
+  <form method="post">{% csrf_token %}<div class="field">{{ form.body.label_tag }}{{ form.body }}{{ form.body.errors }}</div>
+    <button class="button">Отправить</button></form>
+</section>
+<script defer src="{% static 'exchange/chat.js' %}"></script>
+{% endblock %}

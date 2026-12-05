@@ -2,6 +2,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 
 from .forms import GroupForm, SignupForm
 from .models import Member
@@ -13,8 +14,11 @@ def home(request):
 
 
 def signup(request):
+    target = request.POST.get("next") or request.GET.get("next") or ""
+    if not url_has_allowed_host_and_scheme(target, {request.get_host()}, require_https=request.is_secure()):
+        target = ""
     if request.user.is_authenticated:
-        return redirect("home")
+        return redirect(target or "home")
     form = SignupForm(request.POST if request.method == "POST" else None)
     if form.is_valid():
         try:
@@ -26,9 +30,9 @@ def signup(request):
             form.add_error("email", "Эта почта уже зарегистрирована.")
         else:
             login(request, user)
-            return redirect("home")
+            return redirect(target or "home")
     return render(request, "exchange/form.html", {
-        "form": form, "title": "Создать аккаунт", "action": "Зарегистрироваться",
+        "form": form, "title": "Создать аккаунт", "action": "Зарегистрироваться", "next": target,
     })
 
 
@@ -41,7 +45,7 @@ def create_group(request):
             group.organizer = request.user
             group.save()
             group.members.add(request.user)
-        return redirect("home")
+        return redirect("group", group.pk)
     return render(request, "exchange/form.html", {
         "form": form, "title": "Новая группа", "action": "Создать группу",
     })

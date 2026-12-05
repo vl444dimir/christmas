@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
+from django.utils.crypto import get_random_string
 
 
 class MemberManager(BaseUserManager):
@@ -38,6 +39,7 @@ class GiftGroup(models.Model):
     gift_date = models.DateField("Дата вручения")
     organizer = models.ForeignKey(Member, on_delete=models.PROTECT, related_name="organized_groups")
     members = models.ManyToManyField(Member, related_name="gift_groups")
+    drawn_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         constraints = [
@@ -46,3 +48,63 @@ class GiftGroup(models.Model):
                 condition=models.Q(gift_date__gte=models.F("draw_date")), name="ordered_gift_dates"
             ),
         ]
+
+
+def invitation_code():
+    return get_random_string(10, allowed_chars="23456789ABCDEFGHJKLMNPQRSTUVWXYZ")
+
+
+class Invitation(models.Model):
+    group = models.OneToOneField(GiftGroup, on_delete=models.CASCADE, related_name="invitation")
+    code = models.CharField(max_length=10, unique=True, default=invitation_code)
+
+
+class Wish(models.Model):
+    group = models.ForeignKey(GiftGroup, on_delete=models.CASCADE)
+    member = models.ForeignKey(Member, on_delete=models.CASCADE)
+    title = models.CharField("Название желания", max_length=140)
+    comment = models.CharField("Детали или размер", max_length=500, blank=True)
+    link = models.URLField("Ссылка на подарок", blank=True)
+
+
+class Preference(models.Model):
+    group = models.ForeignKey(GiftGroup, on_delete=models.CASCADE)
+    member = models.ForeignKey(Member, on_delete=models.CASCADE)
+    avoid = models.CharField("Что не дарить", max_length=500, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["group", "member"], name="one_preference_per_member")]
+
+
+class Exclusion(models.Model):
+    group = models.ForeignKey(GiftGroup, on_delete=models.CASCADE, related_name="exclusions")
+    first = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="+")
+    second = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="+")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["group", "first", "second"], name="unique_excluded_pair"),
+            models.CheckConstraint(condition=models.Q(first__lt=models.F("second")), name="ordered_excluded_pair"),
+        ]
+
+
+class Assignment(models.Model):
+    group = models.ForeignKey(GiftGroup, on_delete=models.CASCADE, related_name="assignments")
+    giver = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="+")
+    recipient = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="+")
+    bought = models.BooleanField(default=False)
+    received = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["group", "giver"], name="one_recipient_per_giver"),
+            models.UniqueConstraint(fields=["group", "recipient"], name="one_giver_per_recipient"),
+            models.CheckConstraint(condition=~models.Q(giver=models.F("recipient")), name="no_self_gift"),
+        ]
+
+
+class ChatMessage(models.Model):
+    assignment = models.ForeignKey(Assignment, on_delete=models.CASCADE, related_name="messages")
+    from_giver = models.BooleanField()
+    body = models.CharField("Сообщение", max_length=1000)
+    created_at = models.DateTimeField(auto_now_add=True)

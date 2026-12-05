@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: christmas-secret-santa
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerCommand: /bin/sh config/start-render.sh
+    healthCheckPath: /
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_HTTPS
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: christmas-exchange-db
+          property: connectionString
+databases:
+  - name: christmas-exchange-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "16"
+    ipAllowList: []

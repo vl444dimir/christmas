@@ -1,0 +1,8 @@
+<ul class="plain-list">
+  {% for wish in wishes %}
+    <li><strong>{{ wish.title }}</strong>{% if wish.comment %}<p>{{ wish.comment }}</p>{% endif %}
+      {% if wish.link %}<a href="{{ wish.link }}" target="_blank" rel="noopener noreferrer">Открыть ссылку на подарок</a>{% endif %}
+      {% if editable %}<form method="post" action="{% url 'remove-wish' group.pk wish.pk %}">{% csrf_token %}<button class="inline-action" aria-label="Удалить желание {{ wish.title }}">Удалить</button></form>{% endif %}
+    </li>
+  {% empty %}<li class="quiet">{% if editable %}Добавьте идею для своего Санты.{% else %}Пожеланий пока нет. Можно спросить в чате.{% endif %}</li>{% endfor %}
+</ul>

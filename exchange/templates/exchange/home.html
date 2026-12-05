@@ -5,11 +5,12 @@
 {% if user.is_authenticated %}
   <div class="section-head">
     <h1>Мои группы</h1>
-    <a class="button" href="{% url 'group-new' %}">Создать группу</a>
+    <div class="actions"><a href="{% url 'join' %}">Вступить по коду</a>
+      <a class="button" href="{% url 'group-new' %}">Создать группу</a></div>
   </div>
   <div class="group-list">
   {% for group in groups %}
-    <article class="group"><h2>{{ group.name }}</h2>
+    <article class="group"><h2><a href="{% url 'group' group.pk %}">{{ group.name }}</a></h2>
       <dl><div><dt>Бюджет</dt><dd>{{ group.budget|floatformat:"-2" }} ₸</dd></div>
         <div><dt>Жеребьёвка</dt><dd>{{ group.draw_date|date:"j E Y" }}</dd></div>
         <div><dt>Вручение</dt><dd>{{ group.gift_date|date:"j E Y" }}</dd></div></dl>

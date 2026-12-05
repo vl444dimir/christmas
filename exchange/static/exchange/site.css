@@ -124,3 +124,42 @@ h1 { font-size: clamp(2.65rem, 5vw, 4.3rem); }
   .group dl { grid-template-columns: 1fr 1fr; }
   .group dl > div:first-child { grid-column: 1/-1; }
 }
+
+[hidden] { display: none !important; }
+.actions, .section-line, .facts { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+.actions > a, .inline-action { display: inline-flex; align-items: center; min-height: 44px; }
+.exchange-board { max-width: 65rem; margin: 1.4rem auto 4rem; overflow-wrap: anywhere; }
+.exchange-head { margin: 1.1rem 0 2.2rem; }
+.facts { gap: .65rem 2.25rem; margin: 1.15rem 0 0; }
+.facts dt, .quiet, .roster small, .message small { color: var(--muted); }
+.facts dt { font-size: .82rem; }
+.facts dd { margin: .1rem 0 0; }
+.exchange-columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(2rem, 6vw, 6rem); }
+.board-section { border-top: 1px solid var(--line); padding: 1.4rem 0 1.8rem; }
+.board-section h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); margin: 0 0 .7rem; }
+.board-section p { margin: .5rem 0; }
+.board-section .actions { margin-top: .8rem; }
+.invite-code { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: .1em; margin: .7rem 0; }
+.copy-invite { margin-top: .8rem; }
+.copy-status { display: inline-block; margin: .3rem .5rem; }
+.section-line { justify-content: space-between; }
+.roster, .plain-list { list-style: none; margin: 0; padding: 0; }
+.roster li, .plain-list li { padding: .55rem 0; }
+.roster small { margin-left: .5rem; }
+.inline-action { padding: 0; background: none; border: 0; color: var(--pine); text-decoration: underline; font: inherit; cursor: pointer; }
+.rules { margin: 1rem 0; }
+.rules summary { cursor: pointer; padding-block: .5rem; }
+.rule-form { display: grid; gap: .75rem; margin: .75rem 0; justify-items: start; }
+.rule-form .field { width: 100%; }
+.recipient { font: 400 2.25rem/1.1 var(--display); color: var(--rust); }
+.notice { padding: .8rem 1rem; border-left: 3px solid var(--rust); margin-bottom: 1rem; }
+.field textarea { width: 100%; padding: .7rem; font: inherit; color: var(--pine); border: 1px solid #879487; border-radius: 5px; resize: vertical; }
+.chat-sheet #thread { margin: 1rem 0; }
+.message { padding: .7rem 1rem; border-left: 2px solid var(--line); margin: .7rem 0; overflow-wrap: anywhere; }
+.message.mine { border-color: var(--pine); }
+.message p { white-space: pre-wrap; }
+@media (max-width: 710px) {
+  .exchange-columns { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .exchange-head { margin-bottom: 1.5rem; }
+  .facts { gap: .6rem 1.2rem; }
+}

@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
-from .models import GiftGroup, Member
+from .models import ChatMessage, GiftGroup, Member, Preference, Wish
 
 
 class SignupForm(UserCreationForm):
@@ -44,3 +44,32 @@ class GroupForm(forms.ModelForm):
         if draw and gift and gift < draw:
             self.add_error("gift_date", "Вручение должно быть в день жеребьёвки или позже.")
         return data
+
+
+class WishForm(forms.ModelForm):
+    class Meta:
+        model = Wish
+        fields = ("title", "comment", "link")
+
+    def clean_link(self):
+        link = self.cleaned_data["link"]
+        if link and not link.lower().startswith(("http://", "https://")):
+            raise forms.ValidationError("Введите ссылку с http или https.")
+        return link
+
+
+class PreferenceForm(forms.ModelForm):
+    class Meta:
+        model = Preference
+        fields = ("avoid",)
+
+
+class MessageForm(forms.ModelForm):
+    class Meta:
+        model = ChatMessage
+        fields = ("body",)
+        widgets = {"body": forms.Textarea(attrs={"rows": 2})}
+
+
+class JoinForm(forms.Form):
+    code = forms.CharField(label="Код приглашения", max_length=10)
