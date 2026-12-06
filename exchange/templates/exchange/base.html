@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcfefe">
+  <meta name="theme-color" content="{% block theme_color %}#fcfefe{% endblock %}">
   <link rel="manifest" href="{% static 'exchange/app.webmanifest' %}">
   <link rel="apple-touch-icon" href="{% static 'exchange/icon-192.png' %}">
   <title>{% block title %}Тайный Санта{% endblock %}</title>
