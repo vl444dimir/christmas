@@ -8,7 +8,10 @@ class SignupForm(UserCreationForm):
     class Meta:
         model = Member
         fields = ("first_name", "email", "avatar")
-        widgets = {"email": forms.EmailInput(attrs={"autocomplete": "email"})}
+        widgets = {
+            "email": forms.EmailInput(attrs={"autocomplete": "email"}),
+            "avatar": forms.RadioSelect(),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

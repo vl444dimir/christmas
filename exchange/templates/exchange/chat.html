@@ -6,7 +6,7 @@
   <a class="back" href="{% url 'group' group.pk %}">К группе</a>
   <h1>{{ title }}</h1>
   <div id="thread" aria-live="polite">
-    {% for item in thread %}<div class="message{% if item.from_giver == giving %} mine{% endif %}">
+    {% for item in thread %}<div class="message">
       <small>{% if item.from_giver == giving %}Вы{% elif item.from_giver %}Тайный Санта{% else %}Получатель{% endif %} · {{ item.created_at|date:"d.m H:i" }}</small>
       <p>{{ item.body }}</p>
     </div>{% empty %}<p class="quiet">Сообщений пока нет.</p>{% endfor %}

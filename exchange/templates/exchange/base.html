@@ -11,9 +11,9 @@
 </head>
 <body>
   <header class="mast"><nav aria-label="Основная навигация">
-    <a class="brand" href="{% url 'home' %}"><span class="gift-mark" aria-hidden="true"><i></i></span> Тайный Санта</a>
+    <a class="brand" href="{% url 'home' %}"><img src="{% static 'exchange/mark.png' %}" width="22" height="22" alt="">Тайный Санта</a>
     {% if user.is_authenticated %}
-      <div class="member-nav"><span class="member-name"><span aria-hidden="true">{{ user.get_avatar_display|slice:":1" }}</span> {{ user.first_name }}</span>
+      <div class="member-nav"><span class="member-name">{% include "exchange/avatar.html" with key=user.avatar label=user.get_avatar_display only %}<span>{{ user.first_name }}</span></span>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button">Выйти</button></form>
       </div>
     {% else %}

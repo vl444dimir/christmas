@@ -21,13 +21,13 @@
       {% include "exchange/wish_list.html" with wishes=recipient_wishes %}
       {% if recipient_preference.avoid %}<p><strong>Что не дарить</strong> · {{ recipient_preference.avoid }}</p>{% endif %}
       <div class="actions"><a href="{% url 'chat' group.pk 'giving' %}">Написать получателю</a>
-        {% if giving.bought %}<strong>Подарок куплен ✓</strong>{% else %}
+        {% if giving.bought %}<strong>Подарок куплен</strong>{% else %}
           <form method="post" action="{% url 'gift-status' group.pk 'bought' %}">{% csrf_token %}<button class="button">Подарок куплен</button></form>
         {% endif %}</div>
     </section>
     <section class="board-section"><h2>Мой подарок</h2><div class="actions">
       <a href="{% url 'chat' group.pk 'receiving' %}">Написать моему Санте</a>
-      {% if received %}<strong>Подарок получен ✓</strong>{% else %}
+      {% if received %}<strong>Подарок получен</strong>{% else %}
         <form method="post" action="{% url 'gift-status' group.pk 'received' %}">{% csrf_token %}<button class="button">Подарок получен</button></form>
       {% endif %}</div></section>
     {% elif invite %}
@@ -49,7 +49,10 @@
     </section>
   </div><div>
     <section class="board-section"><div class="section-line"><h2>Участники</h2><span>{{ roster|length }}</span></div>
-      <ul class="roster">{% for person in roster %}<li><span aria-hidden="true">{{ person.get_avatar_display|slice:":1" }}</span> {{ person.first_name }}{% if person.pk == group.organizer_id %} <small>Организатор</small>{% endif %}</li>{% endfor %}</ul>
+      <ul class="roster">{% for person in roster %}<li>
+        {% include "exchange/avatar.html" with key=person.avatar label=person.get_avatar_display only %}
+        <span>{{ person.first_name }}</span>{% if person.pk == group.organizer_id %}<small>Организатор</small>{% endif %}
+      </li>{% endfor %}</ul>
       <a class="inline-action" href="{% url 'group' group.pk %}">Обновить группу</a>
     </section>
     {% if owner and not group.drawn_at %}

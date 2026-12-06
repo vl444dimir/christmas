@@ -12,6 +12,18 @@
       {{ form.non_field_errors }}
       <div class="fields">
         {% for field in form %}
+          {% if field.name == "avatar" %}
+          <fieldset class="avatar-field"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
+            <legend>{{ field.label }}</legend>
+            <div class="avatar-options">
+              {% for option in field %}<label>
+                {% include "exchange/avatar.html" with key=option.data.value only %}
+                <span>{{ option.tag }} {{ option.choice_label }}</span>
+              </label>{% endfor %}
+            </div>
+            {{ field.errors }}
+          </fieldset>
+          {% else %}
           <div class="field field--{{ field.name }}">{{ field.label_tag }}{{ field }}
             {{ field.errors }}
             {% if field.name == "password1" %}
@@ -20,6 +32,7 @@
               </details>
             {% elif field.help_text %}<div class="hint" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
           </div>
+          {% endif %}
         {% endfor %}
       </div>
       <button class="button">{{ action }}</button>

@@ -25,7 +25,7 @@ class Member(AbstractUser):
     email = models.EmailField("Электронная почта", unique=True)
     first_name = models.CharField("Имя", max_length=80)
     avatar = models.CharField("Аватар", max_length=8, choices=[
-        ("fir", "🌲 Ёлка"), ("fox", "🦊 Лиса"), ("deer", "🦌 Олень"),
+        ("fir", "Ёлка"), ("fox", "Лиса"), ("deer", "Олень"),
     ], default="fir")
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["first_name"]

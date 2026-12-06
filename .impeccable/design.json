@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-05T22:54:58.124Z",
+  "generatedAt": "2026-12-06T00:07:05.299Z",
   "title": "Design System: Тайный Санта",
   "extensions": {
     "colorMeta": {
@@ -128,11 +128,11 @@
     "typographyMeta": {
       "display": {
         "displayName": "Название на открытке",
-        "purpose": "Двухчастное название на главной для гостей."
+        "purpose": "Название открытки, по слову на строку."
       },
       "headline": {
         "displayName": "Заголовок страницы",
-        "purpose": "Заголовок списка групп."
+        "purpose": "Заголовки форм, групп и чатов."
       },
       "group-title": {
         "displayName": "Название группы",
@@ -171,7 +171,7 @@
       "refersTo": "button-primary",
       "description": "Отправляет форму или открывает создание группы.",
       "html": "<button type=\"button\" class=\"ds-primary\">Создать группу</button>",
-      "css": ".ds-primary { font: 400 1rem/1.5 \"Segoe UI\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .72rem 1.4rem; color: #fffaf0; background: var(--pine, #244a3c); border: 0; border-radius: 7px; text-decoration: none; font-weight: 650; cursor: pointer; } .ds-primary:hover { background: #163a2c; } .ds-primary:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
+      "css": ".ds-primary { font: 400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .75rem 1.5rem; color: #fffaf0; background: var(--pine, #244a3c); border: 0; border-radius: 7px; text-decoration: none; font-weight: 600; cursor: pointer; } .ds-primary:hover { background: #163a2c; } .ds-primary:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
     },
     {
       "name": "Кнопка открытки",
@@ -179,7 +179,7 @@
       "refersTo": "button-postcard",
       "description": "Ведёт с гостевой открытки к регистрации.",
       "html": "<a class=\"ds-postcard-button\" href=\"#registration\">Создать аккаунт</a>",
-      "css": ".ds-postcard-button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .72rem 1.4rem; color: #fffaf0; background: var(--pine, #244a3c); border: 0; border-radius: 7px; text-decoration: none; font-weight: 650; cursor: pointer; margin-top: clamp(1.2rem, 2.9vw, 3.4rem); padding: .37em 1.65em; min-height: clamp(3rem,4.48vw,4.9rem); border-radius: .4em; font: 600 clamp(1.2rem,2.09vw,2.4rem)/1.2 var(--display, \"STIX Two Text\", Georgia, serif); } .ds-postcard-button:hover { background: #163a2c; } .ds-postcard-button:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; } @media (max-width: 900px) and (orientation: portrait) { .ds-postcard-button { margin-top: 1.45rem; min-height: 48px; font-size: 1.2rem; } }"
+      "css": ".ds-postcard-button { font: 600 1.125rem/1.5 \"Source Sans 3\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; min-width: min(15rem, 100%); min-height: 50px; padding: .75rem 1.5rem; color: #fffaf0; background: var(--pine, #244a3c); border: 0; border-radius: 7px; text-decoration: none; font-weight: 600; cursor: pointer; } .ds-postcard-button:hover { background: #163a2c; } .ds-postcard-button:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
     },
     {
       "name": "Выход",
@@ -187,7 +187,7 @@
       "refersTo": "button-text",
       "description": "Текстовая кнопка в шапке участника.",
       "html": "<button type=\"button\" class=\"ds-exit\">Выйти</button>",
-      "css": ".ds-exit { min-height: 44px; display: inline-flex; align-items: center; font: 600 clamp(1.05rem,1.6vw,1.55rem)/1.15 var(--display, \"STIX Two Text\", Georgia, serif); border: 0; padding: 0; background: transparent; text-decoration: underline; color: inherit; cursor: pointer; color: var(--pine, #244a3c); } .ds-exit:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
+      "css": ".ds-exit { min-height: 44px; display: inline-flex; align-items: center; font: 600 1rem/1.25 \"Source Sans 3\", system-ui, sans-serif; border: 0; padding: 0; background: transparent; text-decoration: underline; color: inherit; cursor: pointer; color: var(--pine, #244a3c); } .ds-exit:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
     },
     {
       "name": "Поле формы",
@@ -195,15 +195,15 @@
       "refersTo": "field",
       "description": "Постоянная подпись над вводом и внешняя обводка фокуса.",
       "html": "<div class=\"ds-field\"><label for=\"ds-email\">Электронная почта:</label><input id=\"ds-email\" type=\"email\" autocomplete=\"email\"></div>",
-      "css": ".ds-field { font: 400 1rem/1.5 \"Segoe UI\", system-ui, sans-serif; color: var(--pine, #244a3c); } .ds-field label { display: block; margin-bottom: .38rem; font-size: .94rem; font-weight: 600; } .ds-field input { width: 100%; min-width: 0; min-height: 48px; padding: .67rem .85rem; border: 1px solid #879487; border-radius: 5px; background: #fffefa; color: var(--pine, #244a3c); caret-color: #974730; font: inherit; box-sizing: border-box; } .ds-field [aria-invalid=\"true\"] { border: 2px solid #9b3726; background: #fff8f4; } .ds-field input:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
+      "css": ".ds-field { font: 400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif; color: var(--pine, #244a3c); } .ds-field label { display: block; margin-bottom: .375rem; font-size: 1rem; font-weight: 600; } .ds-field input { width: 100%; min-width: 0; min-height: 48px; padding: .625rem .875rem; border: 1px solid #879487; border-radius: 5px; background: #fffefa; color: var(--pine, #244a3c); caret-color: #974730; font: inherit; box-sizing: border-box; } .ds-field [aria-invalid=\"true\"] { border: 2px solid #9b3726; background: #fff8f4; } .ds-field input:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
     },
     {
       "name": "Шапка для гостя",
       "kind": "nav",
       "refersTo": "navigation",
       "description": "Знак с названием слева и подчёркнутая ссылка входа справа.",
-      "html": "<header class=\"ds-mast\"><nav class=\"ds-nav\" aria-label=\"Основная навигация\"><a class=\"ds-brand\" href=\"#home\"><span class=\"ds-gift\" aria-hidden=\"true\"><i></i></span>Тайный Санта</a><a href=\"#login\">Войти</a></nav></header>",
-      "css": ".ds-mast { background: var(--paper, #fbf6e9); color: var(--pine, #244a3c); border-bottom: 1px solid var(--line, #d7cdb8); } .ds-nav { width: min(100% - var(--edge, clamp(1.2rem, 5vw, 4rem)) * 2, 74.5rem); margin-inline: auto; min-height: clamp(3.6rem, 4.48vw, 4.6rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; } .ds-nav a { min-height: 44px; display: inline-flex; align-items: center; font: 600 clamp(1.05rem,1.6vw,1.55rem)/1.15 var(--display, \"STIX Two Text\", Georgia, serif); color: inherit; text-underline-offset: .16em; } .ds-brand { gap: .7em; text-decoration: none; } .ds-gift { position: relative; width: 1.2em; height: 1.2em; flex: none; color: var(--rust, #a24728); } .ds-gift i { position: absolute; inset: 35% 5% 3%; border-radius: 1px; background: linear-gradient(to right, currentColor 44%, transparent 44% 54%, currentColor 54%); } .ds-gift i::after { content: \"\"; position: absolute; top: .17em; inset-inline: 0; border-top: .07em solid var(--paper, #fbf6e9); } .ds-gift::before, .ds-gift::after { content: \"\"; position: absolute; top: 3%; height: .28em; width: .32em; border: .08em solid; } .ds-gift::before { left: 11%; border-radius: 90% 80% 0 85%; transform: rotate(13deg); } .ds-gift::after { right: 11%; border-radius: 80% 90% 85% 0; transform: rotate(-13deg); } .ds-nav a:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; } @media (max-width: 500px) { .ds-nav { min-height: 60px; } .ds-brand { flex-shrink: 0; } }"
+      "html": "<header class=\"ds-mast\"><nav class=\"ds-nav\" aria-label=\"Основная навигация\"><a class=\"ds-brand\" href=\"#home\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAfCAIAAAB/DupQAAACIklEQVR4nOxWS0gbURR9KVKkRqhGY6K1YKmNJm3Taj82QipuaksppJaCRSkU6gfc+F2IoCsR1K2fpQpGRDGoIEbQGMX4N6ASf9FoYtSI8UtERfRK5GWcNyqCsxBymMW9l3PODGfuPMbj2LGO2MEDxBo8aP20qn5Zp9k2Gb34Qs/HPqIfv5+8jyZl5sHe2bZG26QeaiAERcmfxcbROBxqIEPlJZuzBmni/4DXEXurll3z8kJ3OzdA+C45g6oZqihdnxh7+SspJPYrtNYR3aJGfXJ0GPEvnSsIZLDW11TtWpbkeUW0m3dkJwd/kovjE53teHWlw7YWnVNIo2mL8jx9fD+kZeOJK2tDc124IgERkGXkz7WrkCsx5Zu/qSQNtEZ1K3VyKWv/8FekxjvoqWNzgzrx4gtIGql1PfUjP3+7cYbU7FstD7neuIUaJiRtqa8LHJitxYo/wxVlB9t2mmZldCAwMgq3UMOExtlanJtqqAYHZuvQbz8F0sjO3JR5dQuVYR3tF779iFuoYYLbHbPJoFJqCrOCZTHgQBVyaF8jbJJJqzbrtDyRxE8k4b0Q9xXnx9e24UyO9veakr7LMgtsU3q4YOf4EmlITBzsK7qMc+uOnBT7/DS6FgnNPc5Cqfh8oUTolInp+zzsS0kVcm7Ijb6MOL1ijt1YPENYtOawd6ieZ43fzDUgX+ON5PuZtdvabe22vrU1LzQM3R2wG+de/k6eAQAA//89vnVkAAAABklEQVQDAK2YyGJa/B7MAAAAlnRFWHRpbXBlY2NhYmxlOnByb21wdABTb3VyY2U6IHRoZSBwcm9qZWN0IG1hc3RoZWFkIGdpZnQgbWFyaywgcmVuZGVyZWQgZnJvbSAuZ2lmdC1tYXJrIGluIGV4Y2hhbmdlL3N0YXRpYy9leGNoYW5nZS9zaXRlLmNzcyBhbmQgY2FwdHVyZWQgdXNpbmcgUGxheXdyaWdodC4nIwkKAAAAAElFTkSuQmCC\" alt=\"\" width=\"22\" height=\"22\">Тайный Санта</a><a href=\"#login\">Войти</a></nav></header>",
+      "css": ".ds-mast { background: var(--paper, #fbf6e9); color: var(--pine, #244a3c); border-bottom: 1px solid var(--line, #d7cdb8); } .ds-nav { width: min(100% - var(--edge, clamp(1.2rem, 5vw, 4rem)) * 2, 65rem); margin-inline: auto; min-height: clamp(3.6rem, 4.48vw, 4.6rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; } .ds-nav a { min-height: 44px; display: inline-flex; align-items: center; font: 600 1rem/1.25 \"Source Sans 3\", system-ui, sans-serif; color: inherit; text-underline-offset: .16em; } .ds-nav .ds-brand { gap: .6rem; text-decoration: none; font: 700 clamp(1.125rem, 2vw, 1.4375rem)/1.2 \"Source Sans 3\", system-ui, sans-serif; } .ds-nav a:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; } @media (max-width: 500px) { .ds-nav { min-height: 60px; } .ds-brand { flex-shrink: 0; } }"
     },
     {
       "name": "Строка группы",
@@ -211,15 +211,15 @@
       "refersTo": "group-row",
       "description": "Название обмена, бюджет и даты с подписями.",
       "html": "<div class=\"ds-groups\"><article class=\"ds-group\"><h2>Новогодний обмен с одногруппниками</h2><dl><div><dt>Бюджет</dt><dd>7500 ₸</dd></div><div><dt>Жеребьёвка</dt><dd>20 декабря 2026</dd></div><div><dt>Вручение</dt><dd>26 декабря 2026</dd></div></dl></article></div>",
-      "css": ".ds-groups { font: 400 1rem/1.5 \"Segoe UI\", system-ui, sans-serif; color: var(--pine, #244a3c); background: var(--paper, #fbf6e9); border-top: 1px solid var(--line, #d7cdb8); } .ds-group { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; align-items: center; padding: 1.65rem 0; border-bottom: 1px solid var(--line, #d7cdb8); } .ds-group h2 { margin: 0; font-family: var(--display, \"STIX Two Text\", Georgia, serif); font-weight: 400; line-height: 1.06; overflow-wrap: anywhere; font-size: clamp(1.75rem, 3vw, 2.4rem); } .ds-group dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; gap: .8rem; } .ds-group dt { font-size: .8rem; color: var(--muted, #526257); } .ds-group dd { margin: 0; margin-top: .2rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } @media (max-width: 700px) { .ds-group { grid-template-columns: 1fr; gap: .9rem; } } @media (max-width: 500px) { .ds-group dl { grid-template-columns: 1fr 1fr; } .ds-group dl > div:first-child { grid-column: 1/-1; } }"
+      "css": ".ds-groups { font: 400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif; color: var(--pine, #244a3c); background: var(--paper, #fbf6e9); border-top: 1px solid var(--line, #d7cdb8); } .ds-group { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line, #d7cdb8); } .ds-group h2 { margin: 0; font-family: \"Source Sans 3\", system-ui, sans-serif; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; font-size: clamp(1.375rem, 2.3vw, 1.75rem); } .ds-group dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; gap: .8rem; } .ds-group dt { font-size: .8rem; color: var(--muted, #526257); } .ds-group dd { margin: 0; margin-top: .2rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } @media (max-width: 700px) { .ds-group { grid-template-columns: 1fr; gap: .9rem; } } @media (max-width: 500px) { .ds-group dl { grid-template-columns: 1fr 1fr; } .ds-group dl > div:first-child { grid-column: 1/-1; } }"
     }
   ],
   "narrative": {
     "northStar": "Новогодняя открытка",
-    "overview": "Рисунок зимнего леса и лисы со свёртком встречает гостя на главной. Кремовый фон, хвойный цвет букв и книжная антиква связывают открытку с формами и списком групп.\n\nНа внутренних экранах свободное место отведено полям, названиям групп и датам. В широкой форме фрагмент леса занимает отдельную колонку.",
+    "overview": "Лиса несёт свёрток через заснеженный лес. В просвете между деревьями стоят название в две строки, приглашение к обмену и кнопка регистрации.\n\nНа внутренних экранах свободное место отведено полям, названиям групп и датам. В широкой форме фрагмент леса занимает отдельную колонку.",
     "keyCharacteristics": [
       "Кремовая бумага и тонкие тёплые линии.",
-      "Книжные заголовки и прямые подписи к данным.",
+      "Прямая книжная антиква на открытке и один шрифт для рабочих экранов.",
       "Хвойная кнопка с коротким названием действия."
     ],
     "rules": [
