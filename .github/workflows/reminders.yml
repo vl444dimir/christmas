@@ -10,10 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Проверить сайт и подключение к базе
+      - name: Проверить подключение к базе и форму входа
+        shell: bash
         env:
           SITE_URL: ${{ vars.CHRISTMAS_SITE_URL }}
         run: |
           test -n "$SITE_URL"
-          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 90 \
-            "$SITE_URL/health/" | jq --exit-status '.status == "ok"'
+          fetch_page() {
+            local code
+            code=$(curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 90 \
+              --output "$RUNNER_TEMP/$1" --write-out '%{http_code}' "$SITE_URL/$1/") || return 1
+            test "$code" = 200
+          }
+          fetch_page health
+          jq --slurp --exit-status 'length == 1 and .[0].status == "ok"' "$RUNNER_TEMP/health"
+          fetch_page login
+          grep -Fq 'name="username"' "$RUNNER_TEMP/login"
+          grep -Fq 'name="password"' "$RUNNER_TEMP/login"
