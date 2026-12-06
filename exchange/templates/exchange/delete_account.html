@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Удалить аккаунт — Тайный Санта</title>
+  <link rel="icon" href="{% static 'exchange/mark.png' %}">
+  <link rel="stylesheet" href="{% static 'exchange/site.css' %}">
+  <link rel="stylesheet" href="{% static 'exchange/account.css' %}">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="{% url 'home' %}" class="brand-link" aria-label="Тайный Санта — к моим группам">
+      <svg class="pinecone-mark" viewBox="0 0 35 45" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M17.5 1.5C15.8 4.2 13.5 6.8 11.2 9.4C7.5 13.6 4 18.6 4 25.5C4 34.8 9.8 43 17.5 43C25.2 43 31 34.8 31 25.5C31 18.6 27.5 13.6 23.8 9.4C21.5 6.8 19.2 4.2 17.5 1.5Z" fill="#102c1b"/>
+        <path d="M12.5 11.5C15.2 13.4 19.8 13.4 22.5 11.5" stroke="#fdfdf0" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M8.5 17.5C12.2 19.8 15.6 19.5 17.5 17.8C19.4 19.5 22.8 19.8 26.5 17.5" stroke="#fdfdf0" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M6.5 24C10.5 26.6 14.5 26.2 17.5 24C20.5 26.2 24.5 26.6 28.5 24" stroke="#fdfdf0" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M7.5 30.8C11.2 33.2 14.8 32.8 17.5 30.8C20.2 32.8 23.8 33.2 27.5 30.8" stroke="#fdfdf0" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M11.2 37C14.2 38.8 20.8 38.8 23.8 37" stroke="#fdfdf0" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Тайный Санта</span>
+    </a>
+
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="pill-btn logout-btn">Выйти</button></form>
+  </header>
+
+  <main class="account-main">
+    <section class="delete-card" aria-labelledby="delete-account-heading">
+      <h1 id="delete-account-heading" class="page-title">Удалить аккаунт</h1>
+
+      <p class="warning-copy">
+        Профиль, пожелания и переписки будут удалены. Если вы организатор, группу получит следующий участник. Группа, где вы одни, будет удалена. Восстановить аккаунт после удаления нельзя.
+      </p>
+
+      <form class="delete-form" method="post">{% csrf_token %}
+        <div class="field-group">
+          <label for="current-password" class="field-label">Текущий пароль</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="current-password"
+              name="current_password"
+              class="text-input"
+              autocomplete="current-password"
+              required
+              aria-describedby="password-error"{% if error %} aria-invalid="true" autofocus{% endif %}
+            >
+            <button
+              type="button"
+              class="toggle-password"
+              id="togglePassword"
+              aria-label="Показать пароль"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <p class="field-error" id="password-error" role="alert">{{ error }}</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="pill-btn danger-btn">Удалить аккаунт</button>
+          <a href="{% url 'home' %}" class="safe-return-link">К моим группам</a>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <script defer src="{% static 'exchange/account.js' %}"></script>
+</body>
+</html>

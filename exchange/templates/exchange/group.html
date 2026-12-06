@@ -17,6 +17,7 @@
     {% if giving %}
     <section class="board-section">
       <h2>Кому я дарю</h2>
+      {% if giving.recipient_id %}
       <p class="recipient">{{ giving.recipient.first_name }}</p>
       {% include "exchange/wish_list.html" with wishes=recipient_wishes %}
       {% if recipient_preference.avoid %}<p><strong>Что не дарить</strong> · {{ recipient_preference.avoid }}</p>{% endif %}
@@ -24,12 +25,13 @@
         {% if giving.bought %}<strong>Подарок куплен</strong>{% else %}
           <form method="post" action="{% url 'gift-status' group.pk 'bought' %}">{% csrf_token %}<button class="button">Подарок куплен</button></form>
         {% endif %}</div>
+      {% else %}<p>Получатель удалил аккаунт. Этот обмен закрыт.</p>{% endif %}
     </section>
-    <section class="board-section"><h2>Мой подарок</h2><div class="actions">
+    <section class="board-section"><h2>Мой подарок</h2>{% if receiving.giver_id %}<div class="actions">
       <a href="{% url 'chat' group.pk 'receiving' %}">Написать моему Санте</a>
-      {% if received %}<strong>Подарок получен</strong>{% else %}
+      {% if receiving.received %}<strong>Подарок получен</strong>{% else %}
         <form method="post" action="{% url 'gift-status' group.pk 'received' %}">{% csrf_token %}<button class="button">Подарок получен</button></form>
-      {% endif %}</div></section>
+      {% endif %}</div>{% else %}<p>Ваш Санта удалил аккаунт. Этот обмен закрыт.</p>{% endif %}</section>
     {% elif invite %}
     <section class="board-section">
       <h2>Пригласить участников</h2>
@@ -72,6 +74,13 @@
       <form method="post" action="{% url 'draw' group.pk %}">{% csrf_token %}<button class="button">Провести жеребьёвку</button></form>
     </section>
     {% endif %}
+    {% include "exchange/push_settings.html" %}
+    {% if reveal_open %}
+    <section class="board-section"><h2>Кто кому дарил</h2>
+      <ul class="plain-list">{% for pair in revealed_pairs %}<li>Даритель — {{ pair.giver.first_name }}. Получатель — {{ pair.recipient.first_name }}.</li>{% empty %}<li>Пока никто не раскрыл свою пару.</li>{% endfor %}</ul>
+      {% if giving.recipient_id and not giving.revealed %}<p>Участники группы увидят ваше имя и имя получателя.</p>
+        <form method="post" action="{% url 'reveal' group.pk %}">{% csrf_token %}<button class="inline-action">Раскрыть мою пару</button></form>{% endif %}
+    </section>{% endif %}
     {% if progress %}<section class="board-section"><h2>Прогресс группы</h2>
       <p>Куплено <strong>{{ progress.bought }} из {{ progress.total }}</strong></p>
       <p>Получено <strong>{{ progress.received }} из {{ progress.total }}</strong></p>

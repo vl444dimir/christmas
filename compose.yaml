@@ -1,4 +1,8 @@
 services:
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports:
+      - "127.0.0.1:${MAIL_UI_PORT:-8463}:8025"
   db:
     image: postgres:16
     environment:
@@ -21,13 +25,18 @@ services:
       PGDATABASE: christmas
       PGUSER: christmas
       DJANGO_DEBUG: "0"
+      EMAIL_HOST: ${EMAIL_HOST:-mailpit}
+      EMAIL_PORT: "${EMAIL_PORT:-1025}"
+      PUBLIC_BASE_URL: "${PUBLIC_BASE_URL:-http://127.0.0.1:${WEB_PORT:-8462}}"
     depends_on:
       db:
         condition: service_healthy
+      mailpit:
+        condition: service_started
     command: >
       sh -ec 'python manage.py migrate --noinput &&
       python manage.py collectstatic --noinput &&
-      exec waitress-serve --listen=0.0.0.0:8000 config.wsgi:application'
+      exec python -m config.serve'
     ports:
       - "127.0.0.1:${WEB_PORT:-8462}:8000"
 volumes:

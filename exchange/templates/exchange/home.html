@@ -17,6 +17,8 @@
     </article>
   {% empty %}<h2 class="empty">Пока нет групп</h2>{% endfor %}
   </div>
+  {% include "exchange/push_settings.html" %}
+  <p><a class="back" href="{% url 'delete-account' %}">Удалить аккаунт</a></p>
 {% else %}
   <section class="postcard" aria-labelledby="exchange-title">
     <picture class="postcard-art" aria-hidden="true">

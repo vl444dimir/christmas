@@ -82,6 +82,9 @@ EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS") == "1"
 EMAIL_USE_SSL = os.getenv("EMAIL_USE_SSL") == "1"
 EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "santa@localhost")
+SITE_URL = (os.getenv("PUBLIC_BASE_URL") or os.getenv("RENDER_EXTERNAL_URL") or "http://127.0.0.1:8462").rstrip("/")
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "")
+EMAIL_DELIVERY_ENABLED = bool(BREVO_API_KEY or os.getenv("EMAIL_HOST") or not os.getenv("RENDER"))
 
 if os.getenv("DJANGO_HTTPS") == "1":
     SECURE_SSL_REDIRECT = True

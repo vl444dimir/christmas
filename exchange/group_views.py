@@ -12,7 +12,9 @@ from django.views.decorators.http import require_POST
 
 from .draw import match_recipients
 from .forms import JoinForm, MessageForm, PreferenceForm, WishForm
-from .models import Assignment, Exclusion, GiftGroup, Invitation, Preference, Wish
+from .models import Assignment, Exclusion, GiftGroup, Invitation, Member, Preference, Wish
+from .notifications import queue_events
+from .push import public_key
 
 
 def member_group(user, pk):
@@ -32,7 +34,7 @@ def group_detail(request, pk):
     group = member_group(request.user, pk)
     owner = request.user.pk == group.organizer_id
     context = {
-        "group": group, "owner": owner,
+        "group": group, "owner": owner, "push_key": public_key(),
         "roster": group.members.order_by("pk"),
         "my_wishes": Wish.objects.filter(group=group, member=request.user).order_by("pk"),
         "my_preference": Preference.objects.filter(group=group, member=request.user).first(),
@@ -44,12 +46,17 @@ def group_detail(request, pk):
     if group.drawn_at:
         giving = get_object_or_404(group.assignments.select_related("recipient"), giver=request.user)
         context.update(
-            giving=giving, received=group.assignments.filter(recipient=request.user, received=True).exists(),
+            giving=giving, receiving=get_object_or_404(group.assignments, recipient=request.user),
             recipient_wishes=Wish.objects.filter(group=group, member_id=giving.recipient_id).order_by("pk"),
             recipient_preference=Preference.objects.filter(group=group, member_id=giving.recipient_id).first(),
         )
+        if timezone.localdate() >= group.gift_date:
+            context["reveal_open"] = True
+            context["revealed_pairs"] = group.assignments.filter(
+                revealed=True, giver__isnull=False, recipient__isnull=False
+            ).select_related("giver", "recipient").order_by("giver__first_name", "pk")
         if owner:
-            context["progress"] = group.assignments.aggregate(
+            context["progress"] = group.assignments.filter(giver__isnull=False, recipient__isnull=False).aggregate(
                 total=Count("pk"), bought=Count("pk", filter=Q(bought=True)),
                 received=Count("pk", filter=Q(received=True)),
             )
@@ -74,6 +81,7 @@ def invitation(request, code):
     group = invite.group
     if request.method == "POST":
         with transaction.atomic():
+            get_object_or_404(Member.objects.select_for_update(), pk=request.user.pk)
             group = GiftGroup.objects.select_for_update().get(pk=group.pk)
             if group.members.filter(pk=request.user.pk).exists():
                 return redirect("group", group.pk)
@@ -100,11 +108,12 @@ def draw(request, pk):
         except ValueError as error:
             messages.error(request, str(error))
         else:
-            Assignment.objects.bulk_create([
+            assignments = Assignment.objects.bulk_create([
                 Assignment(group=group, giver_id=giver, recipient_id=recipient) for giver, recipient in pairs.items()
             ])
             group.drawn_at = timezone.now()
             group.save(update_fields=["drawn_at"])
+            queue_events(group, "draw", [(pair.giver_id, pair.pk, f"draw:{pair.pk}") for pair in assignments])
     return redirect("group", pk)
 
 
@@ -169,17 +178,22 @@ def preferences(request, pk):
 @never_cache
 def chat(request, pk, role):
     group = member_group(request.user, pk)
+    available = group.assignments.filter(giver__isnull=False, recipient__isnull=False)
     if role == "giving":
-        pair = get_object_or_404(group.assignments.select_related("recipient"), giver=request.user)
+        pair = get_object_or_404(available.select_related("recipient"), giver=request.user)
         title = f"Чат с получателем · {pair.recipient.first_name}"
     elif role == "receiving":
-        pair = get_object_or_404(group.assignments, recipient=request.user)
+        pair = get_object_or_404(available, recipient=request.user)
         title = "Чат с моим Сантой"
     else:
         raise Http404
     form = MessageForm(request.POST if request.method == "POST" else None)
     if form.is_valid():
-        pair.messages.create(from_giver=role == "giving", body=form.cleaned_data["body"])
+        with transaction.atomic():
+            pair = get_object_or_404(available.select_for_update(), pk=pair.pk)
+            message = pair.messages.create(from_giver=role == "giving", body=form.cleaned_data["body"])
+            target = pair.recipient_id if role == "giving" else pair.giver_id
+            queue_events(group, "message", [(target, pair.pk, f"message:{message.pk}")])
         return redirect("chat", pk, role)
     return render(request, "exchange/chat.html", {
         "title": title, "group": group, "giving": role == "giving", "form": form,
@@ -192,11 +206,22 @@ def chat(request, pk, role):
 def gift_status(request, pk, status):
     group = member_group(request.user, pk)
     if status == "bought":
-        updated = group.assignments.filter(giver=request.user).update(bought=True)
+        updated = group.assignments.filter(giver=request.user, recipient__isnull=False).update(bought=True)
     elif status == "received":
-        updated = group.assignments.filter(recipient=request.user).update(received=True)
+        updated = group.assignments.filter(recipient=request.user, giver__isnull=False).update(received=True)
     else:
         raise Http404
     if not updated:
+        raise Http404
+    return redirect("group", pk)
+
+
+@login_required
+@require_POST
+def reveal(request, pk):
+    group = member_group(request.user, pk)
+    if not group.drawn_at or timezone.localdate() < group.gift_date:
+        raise PermissionDenied
+    if not group.assignments.filter(giver=request.user, recipient__isnull=False).update(revealed=True):
         raise Http404
     return redirect("group", pk)

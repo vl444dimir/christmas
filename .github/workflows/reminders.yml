@@ -1,0 +1,19 @@
+name: Проверка сайта и запуск напоминаний
+on:
+  schedule:
+    # 09:17 and 20:17 in Kazakhstan. The web process runs pending reminders on wake.
+    - cron: "17 4,15 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Проверить сайт и подключение к базе
+        env:
+          SITE_URL: ${{ vars.CHRISTMAS_SITE_URL }}
+        run: |
+          test -n "$SITE_URL"
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 90 \
+            "$SITE_URL/health/" | jq --exit-status '.status == "ok"'

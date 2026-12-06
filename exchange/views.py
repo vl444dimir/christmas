@@ -1,16 +1,27 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
+from django.db import connection
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from .forms import GroupForm, SignupForm
 from .models import Member
+from .push import public_key
+
+
+def health(request):
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT 1")
+    return JsonResponse({"status": "ok"})
 
 
 def home(request):
     groups = request.user.gift_groups.order_by("gift_date", "pk") if request.user.is_authenticated else ()
-    return render(request, "exchange/home.html", {"groups": groups})
+    return render(request, "exchange/home.html", {
+        "groups": groups, "push_key": public_key() if request.user.is_authenticated else "",
+    })
 
 
 def signup(request):
@@ -41,6 +52,7 @@ def create_group(request):
     form = GroupForm(request.POST if request.method == "POST" else None)
     if form.is_valid():
         with transaction.atomic():
+            Member.objects.select_for_update().get(pk=request.user.pk)
             group = form.save(commit=False)
             group.organizer = request.user
             group.save()

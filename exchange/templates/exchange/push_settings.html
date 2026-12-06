@@ -1,0 +1,9 @@
+{% load static %}
+<section class="board-section"><h2>Уведомления</h2>
+  <p>О жеребьёвке, сообщениях и дате вручения.</p>
+  <form id="push-settings" method="post" action="{% url 'push-subscription' %}" data-key="{{ push_key }}">{% csrf_token %}
+    <button type="button" class="inline-action" hidden>Включить на этом устройстве</button>
+    <span role="status"></span>
+  </form>
+  <script defer src="{% static 'exchange/push.js' %}"></script>
+</section>

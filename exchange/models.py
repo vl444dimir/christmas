@@ -90,10 +90,11 @@ class Exclusion(models.Model):
 
 class Assignment(models.Model):
     group = models.ForeignKey(GiftGroup, on_delete=models.CASCADE, related_name="assignments")
-    giver = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="+")
-    recipient = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="+")
+    giver = models.ForeignKey(Member, null=True, on_delete=models.SET_NULL, related_name="+")
+    recipient = models.ForeignKey(Member, null=True, on_delete=models.SET_NULL, related_name="+")
     bought = models.BooleanField(default=False)
     received = models.BooleanField(default=False)
+    revealed = models.BooleanField(default=False)
 
     class Meta:
         constraints = [
@@ -108,3 +109,25 @@ class ChatMessage(models.Model):
     from_giver = models.BooleanField()
     body = models.CharField("Сообщение", max_length=1000)
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class PushSubscription(models.Model):
+    member = models.ForeignKey(Member, on_delete=models.CASCADE)
+    endpoint = models.URLField(max_length=2048, unique=True)
+    p256dh = models.CharField(max_length=90)
+    auth = models.CharField(max_length=24)
+
+
+class Notification(models.Model):
+    member = models.ForeignKey(Member, on_delete=models.CASCADE)
+    group = models.ForeignKey(GiftGroup, on_delete=models.CASCADE)
+    assignment = models.ForeignKey(Assignment, null=True, on_delete=models.CASCADE)
+    subscription = models.ForeignKey(PushSubscription, null=True, on_delete=models.CASCADE)
+    event = models.CharField(max_length=16)
+    event_key = models.CharField(max_length=140, unique=True)
+    available_at = models.DateTimeField()
+    sent_at = models.DateTimeField(null=True)
+    attempts = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        indexes = [models.Index(fields=["available_at"], condition=models.Q(sent_at=None), name="unsent_notifications")]
