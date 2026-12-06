@@ -1,166 +1,73 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T00:07:05.299Z",
+  "generatedAt": "2026-12-06T05:35:22.115321+00:00",
   "title": "Design System: Тайный Санта",
   "extensions": {
     "colorMeta": {
-      "pine": {
+      "ink": {
+        "displayName": "Текст",
         "role": "primary",
-        "displayName": "Хвоя",
-        "canonical": "#244a3c",
-        "tonalRamp": [
-          "oklch(15% 0.0141 167.6)",
-          "oklch(27% 0.0327 167.6)",
-          "oklch(38% 0.0442 167.6)",
-          "oklch(50% 0.0503 167.6)",
-          "oklch(62% 0.0478 167.6)",
-          "oklch(73% 0.0387 167.6)",
-          "oklch(85% 0.0256 167.6)",
-          "oklch(95% 0.0111 167.6)"
-        ]
+        "canonical": "#080c0c"
       },
-      "pine-hover": {
-        "role": "primary",
-        "displayName": "Тёмная хвоя",
-        "canonical": "#163a2c",
-        "tonalRamp": [
-          "oklch(15% 0.0137 165.3)",
-          "oklch(27% 0.0319 165.3)",
-          "oklch(38% 0.0431 165.3)",
-          "oklch(50% 0.0490 165.3)",
-          "oklch(62% 0.0466 165.3)",
-          "oklch(73% 0.0377 165.3)",
-          "oklch(85% 0.0250 165.3)",
-          "oklch(95% 0.0108 165.3)"
-        ]
+      "background": {
+        "displayName": "Фон",
+        "role": "surface",
+        "canonical": "#fcfefe"
       },
-      "rust": {
-        "role": "secondary",
-        "displayName": "Рыжий",
-        "canonical": "#a24728",
-        "tonalRamp": [
-          "oklch(15% 0.0361 38.9)",
-          "oklch(27% 0.0838 38.9)",
-          "oklch(38% 0.1134 38.9)",
-          "oklch(50% 0.1289 38.9)",
-          "oklch(62% 0.1224 38.9)",
-          "oklch(73% 0.0992 38.9)",
-          "oklch(85% 0.0657 38.9)",
-          "oklch(95% 0.0284 38.9)"
-        ]
+      "accent": {
+        "displayName": "Основное действие",
+        "role": "accent",
+        "canonical": "#a6f6e2"
       },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Кремовая бумага",
-        "canonical": "#fbf6e9",
-        "tonalRamp": [
-          "oklch(15% 0.0050 89.4)",
-          "oklch(27% 0.0117 89.4)",
-          "oklch(38% 0.0158 89.4)",
-          "oklch(50% 0.0180 89.4)",
-          "oklch(62% 0.0171 89.4)",
-          "oklch(73% 0.0138 89.4)",
-          "oklch(85% 0.0092 89.4)",
-          "oklch(95% 0.0040 89.4)"
-        ]
+      "accent-ink": {
+        "displayName": "Надпись на кнопке",
+        "role": "text",
+        "canonical": "#173b32"
       },
       "muted": {
-        "role": "neutral",
-        "displayName": "Приглушённый серо-зелёный",
-        "canonical": "#526257",
-        "tonalRamp": [
-          "oklch(15% 0.0074 155.3)",
-          "oklch(27% 0.0171 155.3)",
-          "oklch(38% 0.0231 155.3)",
-          "oklch(50% 0.0263 155.3)",
-          "oklch(62% 0.0250 155.3)",
-          "oklch(73% 0.0202 155.3)",
-          "oklch(85% 0.0134 155.3)",
-          "oklch(95% 0.0058 155.3)"
-        ]
+        "displayName": "Подписи",
+        "role": "text",
+        "canonical": "#5b6766"
+      },
+      "surface": {
+        "displayName": "Условия обмена",
+        "role": "surface",
+        "canonical": "#f4f7f6"
       },
       "line": {
-        "role": "neutral",
-        "displayName": "Песочная линия",
-        "canonical": "#d7cdb8",
-        "tonalRamp": [
-          "oklch(15% 0.0085 85.6)",
-          "oklch(27% 0.0198 85.6)",
-          "oklch(38% 0.0268 85.6)",
-          "oklch(50% 0.0305 85.6)",
-          "oklch(62% 0.0290 85.6)",
-          "oklch(73% 0.0235 85.6)",
-          "oklch(85% 0.0156 85.6)",
-          "oklch(95% 0.0067 85.6)"
-        ]
-      },
-      "button-ink": {
-        "role": "neutral",
-        "displayName": "Светлая надпись",
-        "canonical": "#fffaf0",
-        "tonalRamp": [
-          "oklch(15% 0.0040 84.6)",
-          "oklch(27% 0.0092 84.6)",
-          "oklch(38% 0.0125 84.6)",
-          "oklch(50% 0.0142 84.6)",
-          "oklch(62% 0.0135 84.6)",
-          "oklch(73% 0.0109 84.6)",
-          "oklch(85% 0.0073 84.6)",
-          "oklch(95% 0.0031 84.6)"
-        ]
-      },
-      "field-paper": {
-        "role": "neutral",
-        "displayName": "Фон поля",
-        "canonical": "#fffefa",
-        "tonalRamp": [
-          "oklch(15% 0.0015 95.1)",
-          "oklch(27% 0.0035 95.1)",
-          "oklch(38% 0.0047 95.1)",
-          "oklch(50% 0.0054 95.1)",
-          "oklch(62% 0.0051 95.1)",
-          "oklch(73% 0.0041 95.1)",
-          "oklch(85% 0.0027 95.1)",
-          "oklch(95% 0.0012 95.1)"
-        ]
+        "displayName": "Разделитель",
+        "role": "border",
+        "canonical": "#e7efec"
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Название на открытке",
-        "purpose": "Название открытки, по слову на строку."
+        "displayName": "Название",
+        "purpose": "Две строки на главной."
       },
       "headline": {
-        "displayName": "Заголовок страницы",
-        "purpose": "Заголовки форм, групп и чатов."
-      },
-      "group-title": {
-        "displayName": "Название группы",
-        "purpose": "Название обмена над бюджетом и датами."
+        "displayName": "Заголовок",
+        "purpose": "Название группы или формы."
       },
       "body": {
         "displayName": "Основной текст",
-        "purpose": "Значения, текст форм и рабочего интерфейса."
-      },
-      "field-label": {
-        "displayName": "Подпись поля",
-        "purpose": "Видимая метка над полем ввода или выбора."
+        "purpose": "Подписи, сообщения и элементы управления."
       }
     },
     "shadows": [],
     "motion": [],
     "breakpoints": [
       {
-        "name": "Одна колонка полей и кнопка на всю ширину (≤)",
+        "name": "Одна колонка полей",
         "value": "500px"
       },
       {
-        "name": "Реквизиты под названием группы (≤)",
-        "value": "700px"
+        "name": "Мобильная шапка",
+        "value": "760px"
       },
       {
-        "name": "Иллюстрация рядом с формой (≥), вертикальная открытка в портретном окне (≤)",
-        "value": "900px"
+        "name": "Одна колонка на странице обмена",
+        "value": "960px"
       }
     ]
   },
@@ -169,73 +76,33 @@
       "name": "Основная кнопка",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Отправляет форму или открывает создание группы.",
-      "html": "<button type=\"button\" class=\"ds-primary\">Создать группу</button>",
-      "css": ".ds-primary { font: 400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .75rem 1.5rem; color: #fffaf0; background: var(--pine, #244a3c); border: 0; border-radius: 7px; text-decoration: none; font-weight: 600; cursor: pointer; } .ds-primary:hover { background: #163a2c; } .ds-primary:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
-    },
-    {
-      "name": "Кнопка открытки",
-      "kind": "button",
-      "refersTo": "button-postcard",
-      "description": "Ведёт с гостевой открытки к регистрации.",
-      "html": "<a class=\"ds-postcard-button\" href=\"#registration\">Создать аккаунт</a>",
-      "css": ".ds-postcard-button { font: 600 1.125rem/1.5 \"Source Sans 3\", system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; min-width: min(15rem, 100%); min-height: 50px; padding: .75rem 1.5rem; color: #fffaf0; background: var(--pine, #244a3c); border: 0; border-radius: 7px; text-decoration: none; font-weight: 600; cursor: pointer; } .ds-postcard-button:hover { background: #163a2c; } .ds-postcard-button:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
-    },
-    {
-      "name": "Выход",
-      "kind": "button",
-      "refersTo": "button-text",
-      "description": "Текстовая кнопка в шапке участника.",
-      "html": "<button type=\"button\" class=\"ds-exit\">Выйти</button>",
-      "css": ".ds-exit { min-height: 44px; display: inline-flex; align-items: center; font: 600 1rem/1.25 \"Source Sans 3\", system-ui, sans-serif; border: 0; padding: 0; background: transparent; text-decoration: underline; color: inherit; cursor: pointer; color: var(--pine, #244a3c); } .ds-exit:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
+      "description": "Мятная кнопка с названием действия.",
+      "html": "<button class=\"example-button\">Создать группу</button>",
+      "css": ".example-button {font: 400 20px/24px Jost, sans-serif; padding:12px 26px; border:0; border-radius:50px; background:#a6f6e2; color:#173b32}"
     },
     {
       "name": "Поле формы",
       "kind": "input",
       "refersTo": "field",
-      "description": "Постоянная подпись над вводом и внешняя обводка фокуса.",
-      "html": "<div class=\"ds-field\"><label for=\"ds-email\">Электронная почта:</label><input id=\"ds-email\" type=\"email\" autocomplete=\"email\"></div>",
-      "css": ".ds-field { font: 400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif; color: var(--pine, #244a3c); } .ds-field label { display: block; margin-bottom: .375rem; font-size: 1rem; font-weight: 600; } .ds-field input { width: 100%; min-width: 0; min-height: 48px; padding: .625rem .875rem; border: 1px solid #879487; border-radius: 5px; background: #fffefa; color: var(--pine, #244a3c); caret-color: #974730; font: inherit; box-sizing: border-box; } .ds-field [aria-invalid=\"true\"] { border: 2px solid #9b3726; background: #fff8f4; } .ds-field input:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; }"
-    },
-    {
-      "name": "Шапка для гостя",
-      "kind": "nav",
-      "refersTo": "navigation",
-      "description": "Знак с названием слева и подчёркнутая ссылка входа справа.",
-      "html": "<header class=\"ds-mast\"><nav class=\"ds-nav\" aria-label=\"Основная навигация\"><a class=\"ds-brand\" href=\"#home\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAfCAIAAAB/DupQAAACIklEQVR4nOxWS0gbURR9KVKkRqhGY6K1YKmNJm3Taj82QipuaksppJaCRSkU6gfc+F2IoCsR1K2fpQpGRDGoIEbQGMX4N6ASf9FoYtSI8UtERfRK5GWcNyqCsxBymMW9l3PODGfuPMbj2LGO2MEDxBo8aP20qn5Zp9k2Gb34Qs/HPqIfv5+8jyZl5sHe2bZG26QeaiAERcmfxcbROBxqIEPlJZuzBmni/4DXEXurll3z8kJ3OzdA+C45g6oZqihdnxh7+SspJPYrtNYR3aJGfXJ0GPEvnSsIZLDW11TtWpbkeUW0m3dkJwd/kovjE53teHWlw7YWnVNIo2mL8jx9fD+kZeOJK2tDc124IgERkGXkz7WrkCsx5Zu/qSQNtEZ1K3VyKWv/8FekxjvoqWNzgzrx4gtIGql1PfUjP3+7cYbU7FstD7neuIUaJiRtqa8LHJitxYo/wxVlB9t2mmZldCAwMgq3UMOExtlanJtqqAYHZuvQbz8F0sjO3JR5dQuVYR3tF779iFuoYYLbHbPJoFJqCrOCZTHgQBVyaF8jbJJJqzbrtDyRxE8k4b0Q9xXnx9e24UyO9veakr7LMgtsU3q4YOf4EmlITBzsK7qMc+uOnBT7/DS6FgnNPc5Cqfh8oUTolInp+zzsS0kVcm7Ijb6MOL1ijt1YPENYtOawd6ieZ43fzDUgX+ON5PuZtdvabe22vrU1LzQM3R2wG+de/k6eAQAA//89vnVkAAAABklEQVQDAK2YyGJa/B7MAAAAlnRFWHRpbXBlY2NhYmxlOnByb21wdABTb3VyY2U6IHRoZSBwcm9qZWN0IG1hc3RoZWFkIGdpZnQgbWFyaywgcmVuZGVyZWQgZnJvbSAuZ2lmdC1tYXJrIGluIGV4Y2hhbmdlL3N0YXRpYy9leGNoYW5nZS9zaXRlLmNzcyBhbmQgY2FwdHVyZWQgdXNpbmcgUGxheXdyaWdodC4nIwkKAAAAAElFTkSuQmCC\" alt=\"\" width=\"22\" height=\"22\">Тайный Санта</a><a href=\"#login\">Войти</a></nav></header>",
-      "css": ".ds-mast { background: var(--paper, #fbf6e9); color: var(--pine, #244a3c); border-bottom: 1px solid var(--line, #d7cdb8); } .ds-nav { width: min(100% - var(--edge, clamp(1.2rem, 5vw, 4rem)) * 2, 65rem); margin-inline: auto; min-height: clamp(3.6rem, 4.48vw, 4.6rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; } .ds-nav a { min-height: 44px; display: inline-flex; align-items: center; font: 600 1rem/1.25 \"Source Sans 3\", system-ui, sans-serif; color: inherit; text-underline-offset: .16em; } .ds-nav .ds-brand { gap: .6rem; text-decoration: none; font: 700 clamp(1.125rem, 2vw, 1.4375rem)/1.2 \"Source Sans 3\", system-ui, sans-serif; } .ds-nav a:focus-visible { outline: 3px solid var(--rust, #a24728); outline-offset: 4px; } @media (max-width: 500px) { .ds-nav { min-height: 60px; } .ds-brand { flex-shrink: 0; } }"
-    },
-    {
-      "name": "Строка группы",
-      "kind": "custom",
-      "refersTo": "group-row",
-      "description": "Название обмена, бюджет и даты с подписями.",
-      "html": "<div class=\"ds-groups\"><article class=\"ds-group\"><h2>Новогодний обмен с одногруппниками</h2><dl><div><dt>Бюджет</dt><dd>7500 ₸</dd></div><div><dt>Жеребьёвка</dt><dd>20 декабря 2026</dd></div><div><dt>Вручение</dt><dd>26 декабря 2026</dd></div></dl></article></div>",
-      "css": ".ds-groups { font: 400 1rem/1.5 \"Source Sans 3\", system-ui, sans-serif; color: var(--pine, #244a3c); background: var(--paper, #fbf6e9); border-top: 1px solid var(--line, #d7cdb8); } .ds-group { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line, #d7cdb8); } .ds-group h2 { margin: 0; font-family: \"Source Sans 3\", system-ui, sans-serif; font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; font-size: clamp(1.375rem, 2.3vw, 1.75rem); } .ds-group dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; gap: .8rem; } .ds-group dt { font-size: .8rem; color: var(--muted, #526257); } .ds-group dd { margin: 0; margin-top: .2rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } @media (max-width: 700px) { .ds-group { grid-template-columns: 1fr; gap: .9rem; } } @media (max-width: 500px) { .ds-group dl { grid-template-columns: 1fr 1fr; } .ds-group dl > div:first-child { grid-column: 1/-1; } }"
+      "description": "Видимая подпись и отдельное поле ввода.",
+      "html": "<label class=\"example-field\">Название группы<input></label>",
+      "css": ".example-field {display:grid;gap:6px;font:16px Jost,sans-serif;color:#5b6766} .example-field input {padding:12px 16px;border:1px solid #959f9d;border-radius:16px;color:#080c0c;background:#fcfefe}"
     }
   ],
   "narrative": {
-    "northStar": "Новогодняя открытка",
-    "overview": "Лиса несёт свёрток через заснеженный лес. В просвете между деревьями стоят название в две строки, приглашение к обмену и кнопка регистрации.\n\nНа внутренних экранах свободное место отведено полям, названиям групп и датам. В широкой форме фрагмент леса занимает отдельную колонку.",
+    "northStar": "Подарок в руке",
+    "overview": "Название набрано крупным Jost. В центре главной — подарок в руке, вокруг него коробки на светлой ленте.",
     "keyCharacteristics": [
-      "Кремовая бумага и тонкие тёплые линии.",
-      "Прямая книжная антиква на открытке и один шрифт для рабочих экранов.",
-      "Хвойная кнопка с коротким названием действия."
+      "Локальные фотографии и кириллический шрифт.",
+      "Мятная кнопка основного действия.",
+      "Условия группы над составом и приглашением."
     ],
-    "rules": [
-      {
-        "name": "Правило бумажного листа",
-        "body": "Формы и строки групп лежат в одной плоскости. Отступы и тонкие горизонтальные линии обозначают границы разделов.",
-        "section": "elevation"
-      }
-    ],
+    "rules": [],
     "dos": [
-      "Оставляйте текст открытки и кнопку отдельными элементами поверх рисунка.",
-      "Показывайте подписи бюджета и обеих дат рядом с их значениями."
+      "Оставляйте текст и действия доступными при отключённой анимации."
     ],
     "donts": [
-      "Не размещайте подписи формы внутри полей вместо видимых меток.",
-      "Не передавайте ошибку одним цветом рамки."
+      "Не публикуйте демонстрационные имена, коды приглашений и контакты как реальные."
     ]
   }
 }

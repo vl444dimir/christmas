@@ -1,0 +1,63 @@
+{% extends "exchange/base.html" %}
+{% load static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'exchange/landing.css' %}">{% endblock %}
+{% block guest_actions %}
+  <a class="login-link" href="{% url 'login' %}">Войти</a>
+  <a class="pill pill-header" href="{% url 'signup' %}">Создать аккаунт</a>
+{% endblock %}
+{% block main_class %}landing{% endblock %}
+{% block content %}
+<section class="gift-scene" aria-labelledby="exchange-title">
+    <h1 class="headline" id="exchange-title">
+      <span class="headline-line"><span class="headline-line-inner">Тайный</span></span>
+      <span class="headline-line"><span class="headline-line-inner">Санта</span></span>
+    </h1>
+
+    <div class="ribbon-wrap" aria-hidden="true">
+      <svg class="ribbon-svg" viewBox="0 0 925 630" fill="none">
+        <path id="ribbonEdge" class="ribbon-edge" d="M 462.5 75 C 720 75 850 180 850 315 C 850 450 720 555 462.5 555 C 205 555 75 450 75 315 C 75 180 205 75 462.5 75 Z" />
+        <path id="ribbonFace" class="ribbon-face" d="M 462.5 75 C 720 75 850 180 850 315 C 850 450 720 555 462.5 555 C 205 555 75 450 75 315 C 75 180 205 75 462.5 75 Z" />
+      </svg>
+    </div>
+
+    <div aria-hidden="true" class="gift-box box-1">
+      <img src="{% static 'exchange/art/gifts/parcel-1.webp' %}" alt="" width="125" height="125">
+    </div>
+    <div aria-hidden="true" class="gift-box box-2">
+      <img src="{% static 'exchange/art/gifts/parcel-2.webp' %}" alt="" width="125" height="125">
+    </div>
+    <div aria-hidden="true" class="gift-box box-3">
+      <img src="{% static 'exchange/art/gifts/parcel-3.webp' %}" alt="" width="125" height="125">
+    </div>
+    <div aria-hidden="true" class="gift-box box-4">
+      <img src="{% static 'exchange/art/gifts/parcel-4.webp' %}" alt="" width="125" height="125">
+    </div>
+    <div aria-hidden="true" class="gift-box box-5">
+      <img src="{% static 'exchange/art/gifts/parcel-5.webp' %}" alt="" width="125" height="125">
+    </div>
+    <div aria-hidden="true" class="gift-box box-6">
+      <img src="{% static 'exchange/art/gifts/parcel-6.webp' %}" alt="" width="125" height="125">
+    </div>
+    <div aria-hidden="true" class="gift-box box-7">
+      <img src="{% static 'exchange/art/gifts/parcel-7.webp' %}" alt="" width="125" height="125">
+    </div>
+    <div aria-hidden="true" class="gift-box box-8">
+      <img src="{% static 'exchange/art/gifts/parcel-8.webp' %}" alt="" width="125" height="125">
+    </div>
+
+    <div class="portrait-wrap" id="portraitWrap">
+      <img class="portrait-img" src="{% static 'exchange/art/gifts/in-hand.webp' %}" alt="Рука с глянцевым красным маникюром держит небольшой мятный кубик-подарок с красной лентой" width="430" height="500" fetchpriority="high">
+    </div>
+
+    <div class="landing-invite" id="invitation">
+      <p class="bridge-sentence" id="bridgeSentence">
+        Соберите друзей, коллег или<br>
+        одногруппников для обмена<br>
+        подарками. Выберите бюджет и даты<br>
+        для своей группы.
+      </p>
+      <a href="{% url 'signup' %}" class="pill pill-main">Создать аккаунт</a>
+    </div>
+  </section>
+<script defer src="{% static 'exchange/landing.js' %}"></script>
+{% endblock %}

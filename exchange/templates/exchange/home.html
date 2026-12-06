@@ -1,8 +1,7 @@
 {% extends "exchange/base.html" %}
-{% load static %}
-{% block main_class %}{% if user.is_authenticated %}page groups-page{% else %}postcard-page{% endif %}{% endblock %}
+{% block title %}Мои группы · Тайный Санта{% endblock %}
+{% block main_class %}page groups-page{% endblock %}
 {% block content %}
-{% if user.is_authenticated %}
   <div class="section-head">
     <h1>Мои группы</h1>
     <div class="actions"><a href="{% url 'join' %}">Вступить по коду</a>
@@ -19,17 +18,4 @@
   </div>
   {% include "exchange/push_settings.html" %}
   <p><a class="back" href="{% url 'delete-account' %}">Удалить аккаунт</a></p>
-{% else %}
-  <section class="postcard" aria-labelledby="exchange-title">
-    <picture class="postcard-art" aria-hidden="true">
-      <source media="(max-width: 900px) and (orientation: portrait)" srcset="{% static 'exchange/art/winter-forest-mobile.webp' %}" width="948" height="1659">
-      <img src="{% static 'exchange/art/winter-forest.webp' %}" width="1586" height="992" alt="" fetchpriority="high">
-    </picture>
-    <div class="postcard-copy">
-      <h1 id="exchange-title">Тайный <span>Санта</span></h1>
-      <p>Соберите друзей, коллег или одногруппников для обмена подарками. Выберите бюджет и даты для своей группы.</p>
-      <a class="button" href="{% url 'signup' %}">Создать аккаунт</a>
-    </div>
-  </section>
-{% endif %}
 {% endblock %}

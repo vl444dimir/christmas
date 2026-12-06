@@ -4,24 +4,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf6e9">
+  <meta name="theme-color" content="#fcfefe">
   <link rel="manifest" href="{% static 'exchange/app.webmanifest' %}">
   <link rel="apple-touch-icon" href="{% static 'exchange/icon-192.png' %}">
   <title>{% block title %}Тайный Санта{% endblock %}</title>
   <link rel="icon" type="image/png" href="{% static 'exchange/mark.png' %}">
-  <link rel="stylesheet" href="{% static 'exchange/site.css' %}">
+  <link rel="stylesheet" href="{% static 'exchange/site.css' %}?v=2">
+  {% block styles %}{% endblock %}
 </head>
 <body>
-  <header class="mast"><nav aria-label="Основная навигация">
-    <a class="brand" href="{% url 'home' %}"><img src="{% static 'exchange/mark.png' %}" width="22" height="22" alt="">Тайный Санта</a>
-    {% if user.is_authenticated %}
-      <div class="member-nav"><span class="member-name">{% include "exchange/avatar.html" with key=user.avatar label=user.get_avatar_display only %}<span>{{ user.first_name }}</span></span>
-        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button">Выйти</button></form>
-      </div>
-    {% else %}
-      <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Войти</a>
-    {% endif %}
-  </nav></header>
+  <header class="header">
+    <a class="brand" href="{% url 'home' %}"><span class="emblem" aria-hidden="true">S</span><span class="wordmark">Тайный Санта</span></a>
+    <nav class="header-actions" aria-label="Основная навигация">
+      {% if user.is_authenticated %}
+        <span class="member-name">{% include "exchange/avatar.html" with key=user.avatar only %}<span>{{ user.first_name }}</span></span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="pill pill-header">Выйти</button></form>
+      {% else %}
+        {% block guest_actions %}<a class="login-link" href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Войти</a>{% endblock %}
+      {% endif %}
+    </nav>
+  </header>
   <main class="{% block main_class %}page{% endblock %}">{% block content %}{% endblock %}</main>
 </body>
 </html>

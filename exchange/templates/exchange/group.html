@@ -3,6 +3,12 @@
 {% block title %}{{ group.name }} · Тайный Санта{% endblock %}
 {% block content %}
 <div class="exchange-board">
+  <div class="board-ribbon" aria-hidden="true">
+    <svg viewBox="0 0 925 630" fill="none">
+      <ellipse cx="462.5" cy="315" rx="387.5" ry="240" stroke="var(--ribbon-edge)" stroke-width="122"/>
+      <ellipse cx="462.5" cy="315" rx="387.5" ry="240" stroke="var(--ribbon-fill)" stroke-width="120"/>
+    </svg>
+  </div>
   <a class="back" href="{% url 'home' %}">К моим группам</a>
   <header class="exchange-head">
     <h1>{{ group.name }}</h1>
@@ -32,24 +38,7 @@
       {% if receiving.received %}<strong>Подарок получен</strong>{% else %}
         <form method="post" action="{% url 'gift-status' group.pk 'received' %}">{% csrf_token %}<button class="button">Подарок получен</button></form>
       {% endif %}</div>{% else %}<p>Ваш Санта удалил аккаунт. Этот обмен закрыт.</p>{% endif %}</section>
-    {% elif invite %}
-    <section class="board-section">
-      <h2>Пригласить участников</h2>
-      <p>Код приглашения</p>
-      <div class="invite-code"><strong>{{ invite.code }}</strong></div>
-      <div class="field"><label for="invite-link">Ссылка-приглашение</label><input id="invite-link" readonly value="{{ invite_url }}"></div>
-      <button class="button copy-invite" type="button" hidden>Скопировать ссылку</button><span class="copy-status" role="status"></span>
-    </section>
-    {% else %}
-    <section class="board-section"><h2>Вы в группе</h2><p>После жеребьёвки вы узнаете, кому дарите подарок.</p></section>
     {% endif %}
-    <section class="board-section">
-      <h2>Мои пожелания</h2>
-      {% include "exchange/wish_list.html" with wishes=my_wishes editable=True %}
-      {% if my_preference.avoid %}<p><strong>Что не дарить</strong> · {{ my_preference.avoid }}</p>{% endif %}
-      <div class="actions"><a href="{% url 'wishes' group.pk %}">Добавить желание</a><a href="{% url 'preferences' group.pk %}">Что не дарить</a></div>
-    </section>
-  </div><div>
     <section class="board-section"><div class="section-line"><h2>Участники</h2><span>{{ roster|length }}</span></div>
       <ul class="roster">{% for person in roster %}<li>
         {% include "exchange/avatar.html" with key=person.avatar label=person.get_avatar_display only %}
@@ -57,6 +46,24 @@
       </li>{% endfor %}</ul>
       <a class="inline-action" href="{% url 'group' group.pk %}">Обновить группу</a>
     </section>
+    <section class="board-section">
+      <h2>Мои пожелания</h2>
+      {% include "exchange/wish_list.html" with wishes=my_wishes editable=True %}
+      {% if my_preference.avoid %}<p><strong>Что не дарить</strong> · {{ my_preference.avoid }}</p>{% endif %}
+      <div class="actions"><a href="{% url 'wishes' group.pk %}">Добавить желание</a><a href="{% url 'preferences' group.pk %}">Что не дарить</a></div>
+    </section>
+  </div><div>
+    {% if invite %}
+    <section class="board-section invite">
+      <h2>Пригласить участников</h2>
+      <p>Код приглашения</p>
+      <div class="invite-code"><strong>{{ invite.code }}</strong></div>
+      <div class="field"><label for="invite-link">Ссылка-приглашение</label><input id="invite-link" readonly value="{{ invite_url }}"></div>
+      <button class="button copy-invite" type="button" hidden>Скопировать ссылку</button><span class="copy-status" role="status"></span>
+    </section>
+    {% elif not giving %}
+    <section class="board-section"><h2>Вы в группе</h2><p>После жеребьёвки вы узнаете, кому дарите подарок.</p></section>
+    {% endif %}
     {% if owner and not group.drawn_at %}
     <section class="board-section">
       <h2>Жеребьёвка</h2>

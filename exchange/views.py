@@ -18,9 +18,11 @@ def health(request):
 
 
 def home(request):
-    groups = request.user.gift_groups.order_by("gift_date", "pk") if request.user.is_authenticated else ()
+    if not request.user.is_authenticated:
+        return render(request, "exchange/landing.html")
+    groups = request.user.gift_groups.order_by("gift_date", "pk")
     return render(request, "exchange/home.html", {
-        "groups": groups, "push_key": public_key() if request.user.is_authenticated else "",
+        "groups": groups, "push_key": public_key(),
     })
 
 

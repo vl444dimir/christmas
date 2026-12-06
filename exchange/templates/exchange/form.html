@@ -1,44 +1,42 @@
 {% extends "exchange/base.html" %}
 {% block title %}{{ title }} · Тайный Санта{% endblock %}
 {% block content %}
-<div class="form-layout">
-  <section class="sheet sheet--{{ request.resolver_match.url_name }}">
-    {% if group %}<a class="back" href="{% url 'group' group.pk %}">К группе</a>
-    {% else %}<a class="back" href="{% url 'home' %}">{% if user.is_authenticated %}К моим группам{% else %}На главную{% endif %}</a>{% endif %}
-    <h1 id="form-heading">{{ title }}</h1>
-    <form method="post">
-      {% csrf_token %}
-      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-      {{ form.non_field_errors }}
-      <div class="fields">
-        {% for field in form %}
-          {% if field.name == "avatar" %}
-          <fieldset class="avatar-field"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
-            <legend>{{ field.label }}</legend>
-            <div class="avatar-options">
-              {% for option in field %}<label>
-                {% include "exchange/avatar.html" with key=option.data.value only %}
-                <span>{{ option.tag }} {{ option.choice_label }}</span>
-              </label>{% endfor %}
-            </div>
-            {{ field.errors }}
-          </fieldset>
-          {% else %}
-          <div class="field field--{{ field.name }}">{{ field.label_tag }}{{ field }}
-            {{ field.errors }}
-            {% if field.name == "password1" %}
-              <details class="hint" id="{{ field.auto_id }}_helptext"{% if field.errors %} open{% endif %}>
-                <summary>Требования к паролю</summary>{{ field.help_text }}
-              </details>
-            {% elif field.help_text %}<div class="hint" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+<section class="sheet sheet--{{ request.resolver_match.url_name }}">
+  {% if group %}<a class="back" href="{% url 'group' group.pk %}">К группе</a>
+  {% else %}<a class="back" href="{% url 'home' %}">{% if user.is_authenticated %}К моим группам{% else %}На главную{% endif %}</a>{% endif %}
+  <h1 id="form-heading">{{ title }}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {{ form.non_field_errors }}
+    <div class="fields">
+      {% for field in form %}
+        {% if field.name == "avatar" %}
+        <fieldset class="avatar-field"{% if field.errors %} aria-describedby="{{ field.auto_id }}_error"{% endif %}>
+          <legend>{{ field.label }}</legend>
+          <div class="avatar-options">
+            {% for option in field %}<label>
+              {% include "exchange/avatar.html" with key=option.data.value only %}
+              <span>{{ option.tag }} {{ option.choice_label }}</span>
+            </label>{% endfor %}
           </div>
-          {% endif %}
-        {% endfor %}
-      </div>
-      <button class="button">{{ action }}</button>
-    </form>
-    {% if request.resolver_match.url_name == "login" %}<a class="switch" href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Создать аккаунт</a>{% endif %}
-  </section>
-  <div class="form-illustration" aria-hidden="true"></div>
-</div>
+          {{ field.errors }}
+        </fieldset>
+        {% else %}
+        <div class="field field--{{ field.name }}">{{ field.label_tag }}{{ field }}
+          {{ field.errors }}
+          {% if field.name == "password1" %}
+            <details class="hint" id="{{ field.auto_id }}_helptext"{% if field.errors %} open{% endif %}>
+              <summary>Требования к паролю</summary>{{ field.help_text }}
+            </details>
+          {% elif field.help_text %}<div class="hint" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <button class="button">{{ action }}</button>
+  </form>
+  {% if request.resolver_match.url_name == "login" %}<a class="switch" href="{% url 'signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Создать аккаунт</a>{% endif %}
+</section>
+
 {% endblock %}

@@ -1,22 +1,14 @@
 ---
 version: 1
 slug: "exchange-templates-exchange-home-html"
-primary_target: "exchange/templates/exchange/home.html"
-related_targets: []
+primary_target: "exchange/templates/exchange/landing.html"
+related_targets: ["exchange/templates/exchange/home.html", "exchange/templates/exchange/group.html"]
 ---
 
 # Главная для гостей
 
-## Direction contract
+Фотографии подарков окружают руку с коробкой. Название в две строки стоит слева. Короткое приглашение объясняет, кого собрать и какие условия выбирает группа. Обе кнопки регистрации открывают одну форму. Вход доступен из шапки.
 
-THESIS — Праздничная открытка приглашает организовать обмен подарками. Режим Persuade. Посетитель может сразу создать аккаунт или войти.
+На телефоне заголовок, фотографии и приглашение идут сверху вниз. Свободная область под коробками отведена тексту и кнопке. При отключённом JavaScript форма регистрации по-прежнему доступна.
 
-OWN-WORLD — Кремовая бумага служит полем для типографики. По макету Juice название набрано прямым PT Serif Bold в две строки. Хвойный цвет объединяет оба слова и кнопку. Рыжая лиса остаётся центром иллюстрации.
-
-STORY — Посетитель узнаёт название, читает, кого можно собрать и что выбрать в группе, затем переходит к регистрации.
-
-FIRST VIEWPORT — Тонкая шапка, навигация по краям. Заголовок, короткое объяснение и кнопка стоят по центру. Ели обрамляют лист, внизу лиса несёт свёрток. На телефоне центр сохраняется; иллюстрация получает вертикальный кадр.
-
-FORM — Выбрана «Новогодняя открытка», позиция 7, seed:bdfbc48d3e705de7. Утверждённый макет: .impeccable/mocks/decision/postcard.png.
-
-FINISH — unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+Шрифт Jost, цвета, поля и внутренние экраны описаны в [DESIGN.md](../../DESIGN.md).
