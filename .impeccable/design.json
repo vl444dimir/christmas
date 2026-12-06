@@ -1,43 +1,53 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T05:35:22.115321+00:00",
+  "generatedAt": "2026-12-06T06:30:51.124455+00:00",
   "title": "Design System: Тайный Санта",
   "extensions": {
     "colorMeta": {
       "ink": {
         "displayName": "Текст",
         "role": "primary",
-        "canonical": "#080c0c"
+        "canonical": "#1a1f1b"
       },
       "background": {
         "displayName": "Фон",
         "role": "surface",
-        "canonical": "#fcfefe"
+        "canonical": "#f8f2e6"
       },
       "accent": {
         "displayName": "Основное действие",
         "role": "accent",
-        "canonical": "#a6f6e2"
+        "canonical": "#b81d24"
       },
       "accent-ink": {
         "displayName": "Надпись на кнопке",
         "role": "text",
-        "canonical": "#173b32"
+        "canonical": "#fbf6ec"
       },
       "muted": {
         "displayName": "Подписи",
         "role": "text",
-        "canonical": "#5b6766"
+        "canonical": "#5c574d"
       },
       "surface": {
-        "displayName": "Условия обмена",
+        "displayName": "Фон карточек и полей",
         "role": "surface",
-        "canonical": "#f4f7f6"
+        "canonical": "#fffaf0"
       },
       "line": {
         "displayName": "Разделитель",
         "role": "border",
-        "canonical": "#e7efec"
+        "canonical": "#dfd2ba"
+      },
+      "pine": {
+        "displayName": "Шапка, заголовки и условия обмена",
+        "role": "primary",
+        "canonical": "#13382a"
+      },
+      "gold": {
+        "displayName": "Монограмма и кант",
+        "role": "accent",
+        "canonical": "#c99a3b"
       }
     },
     "typographyMeta": {
@@ -76,9 +86,9 @@
       "name": "Основная кнопка",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Мятная кнопка с названием действия.",
+      "description": "Красная кнопка с названием действия.",
       "html": "<button class=\"example-button\">Создать группу</button>",
-      "css": ".example-button {font: 400 20px/24px Jost, sans-serif; padding:12px 26px; border:0; border-radius:50px; background:#a6f6e2; color:#173b32}"
+      "css": ".example-button {font: 400 20px/24px Jost, sans-serif; padding:12px 26px; border:0; border-radius:50px; background:#b81d24; color:#fbf6ec}"
     },
     {
       "name": "Поле формы",
@@ -86,15 +96,15 @@
       "refersTo": "field",
       "description": "Видимая подпись и отдельное поле ввода.",
       "html": "<label class=\"example-field\">Название группы<input></label>",
-      "css": ".example-field {display:grid;gap:6px;font:16px Jost,sans-serif;color:#5b6766} .example-field input {padding:12px 16px;border:1px solid #959f9d;border-radius:16px;color:#080c0c;background:#fcfefe}"
+      "css": ".example-field {display:grid;gap:6px;font:16px Jost,sans-serif;color:#5c574d} .example-field input {padding:12px 16px;border:1px solid color-mix(in srgb, #5c574d 65%, #dfd2ba);border-radius:16px;color:#1a1f1b;background:#fffaf0}"
     }
   ],
   "narrative": {
     "northStar": "Подарок в руке",
-    "overview": "Белое название набрано крупным Jost. Подарок в руке и коробки с бантами собраны на общем фоне из хвои и золотистых огней.",
+    "overview": "Светло-кремовое название набрано крупным Jost. Подарок в руке и коробки с бантами собраны на общем фоне из хвои и золотистых огней.",
     "keyCharacteristics": [
       "Локальные фотографии и кириллический шрифт.",
-      "Мятная кнопка основного действия.",
+      "Красная кнопка основного действия.",
       "Условия группы над составом и приглашением."
     ],
     "rules": [],

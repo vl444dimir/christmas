@@ -1,7 +1,6 @@
 {% extends "exchange/base.html" %}
 {% load static %}
-{% block theme_color %}#081e18{% endblock %}
-{% block styles %}<link rel="stylesheet" href="{% static 'exchange/landing.css' %}?v=winter">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'exchange/landing.css' %}?v=holly">{% endblock %}
 {% block guest_actions %}
   <a class="login-link" href="{% url 'login' %}">Войти</a>
   <a class="pill pill-header" href="{% url 'signup' %}">Создать аккаунт</a>
@@ -23,6 +22,12 @@
     <div class="ribbon-wrap">
       <svg class="ribbon-svg" viewBox="0 0 925 630" fill="none">
         <defs>
+          <linearGradient id="ribbon-satin" x2="1" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="var(--red-hover)"/>
+            <stop offset=".4" stop-color="var(--red)"/>
+            <stop offset=".66" stop-color="var(--red-hover)"/>
+            <stop offset="1" stop-color="var(--red)"/>
+          </linearGradient>
           <path id="ribbon" d="M 462.5 75 C 720 75 850 180 850 315 C 850 450 720 555 462.5 555 C 205 555 75 450 75 315 C 75 180 205 75 462.5 75 Z" />
         </defs>
         <use href="#ribbon" class="ribbon-edge" />
